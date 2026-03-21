@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Obam Olohu — Web3 Full Stack Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet"/>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#05070f;--surface:#0b0f1a;--surface2:#111827;--surface3:#1a2235;
+    --cyan:#00e5ff;--cyan2:#00b8d4;--violet:#7c3aed;--violet2:#a78bfa;
+    --amber:#f59e0b;--pink:#ec4899;--red:#f43f5e;
+    --text:#e2e8f0;--muted:#64748b;--border:#1e293b;
+    --mono:'JetBrains Mono',monospace;--display:'Syne',sans-serif;
+  }
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:var(--display);overflow-x:hidden}
+  ::-webkit-scrollbar{width:4px}
+  ::-webkit-scrollbar-track{background:var(--bg)}
+  ::-webkit-scrollbar-thumb{background:var(--cyan);border-radius:2px}
+  ::selection{background:rgba(0,229,255,.15);color:var(--cyan)}
+
+  #chain-bg{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.3}
+  @keyframes scan{0%{top:-2%}100%{top:102%}}
+  .scanline{position:fixed;left:0;width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(0,229,255,.12),transparent);animation:scan 9s linear infinite;z-index:1;pointer-events:none}
+  .cursor{position:fixed;width:14px;height:14px;border:1.5px solid var(--cyan);border-radius:50%;pointer-events:none;z-index:9999;transition:left .06s,top .06s;mix-blend-mode:screen}
+  .cursor-dot{position:fixed;width:4px;height:4px;background:var(--cyan);border-radius:50%;pointer-events:none;z-index:9999;mix-blend-mode:screen}
+  #root{position:relative;z-index:2}
+  .container{max-width:1100px;margin:0 auto;padding:0 2rem}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;border-bottom:1px solid var(--border);backdrop-filter:blur(24px);background:rgba(5,7,15,.85)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:.85rem 2rem;max-width:1100px;margin:0 auto}
+  .nav-logo{font-family:var(--mono);font-size:.75rem;color:var(--cyan);letter-spacing:.12em}
+  .nav-logo span{color:var(--muted)}
+  .nav-links{display:flex;gap:2rem}
+  .nav-links a{font-family:var(--mono);font-size:.68rem;color:var(--muted);text-decoration:none;letter-spacing:.1em;text-transform:uppercase;transition:color .2s}
+  .nav-links a:hover{color:var(--cyan)}
+  .nav-status{display:flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.63rem;color:var(--cyan)}
+  @keyframes glow-pulse{0%,100%{box-shadow:0 0 0 0 rgba(0,229,255,.5)}50%{box-shadow:0 0 0 6px rgba(0,229,255,0)}}
+  .pulse-dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);animation:glow-pulse 2s infinite;flex-shrink:0}
+
+  /* HERO */
+  .hero{min-height:100vh;display:flex;align-items:center;padding-top:70px;border-bottom:1px solid var(--border);position:relative;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1fr 390px;gap:4rem;align-items:center;width:100%}
+  .hero-eyebrow{font-family:var(--mono);font-size:.68rem;color:var(--cyan);letter-spacing:.18em;text-transform:uppercase;margin-bottom:1.5rem;display:flex;align-items:center;gap:.75rem}
+  .hero-eyebrow::before{content:'>';color:var(--cyan)}
+  .hero-name{font-size:clamp(3rem,8vw,5.5rem);font-weight:800;line-height:.92;letter-spacing:-.03em;margin-bottom:1rem}
+  .hero-name .last{color:var(--cyan);display:block}
+  .hero-bio{font-family:var(--mono);font-size:.78rem;color:var(--muted);line-height:1.85;max-width:500px;margin-bottom:2rem}
+  .hero-bio .hi{color:var(--cyan)}
+  .hero-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:2.5rem}
+  .tag{font-family:var(--mono);font-size:.6rem;padding:4px 10px;border:1px solid var(--border);color:var(--muted);letter-spacing:.05em;transition:all .2s;cursor:default}
+  .tag.cyan{border-color:rgba(0,229,255,.25);color:var(--cyan)}
+  .tag.violet{border-color:rgba(124,58,237,.35);color:var(--violet2)}
+  .hero-cta{display:flex;gap:.75rem;flex-wrap:wrap}
+  .btn{font-family:var(--mono);font-size:.7rem;padding:.65rem 1.4rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:none;transition:all .2s;display:inline-flex;align-items:center;gap:.5rem}
+  .btn-primary{background:var(--cyan);color:#000;font-weight:700}
+  .btn-primary:hover{background:#00cfea;box-shadow:0 0 22px rgba(0,229,255,.35)}
+  .btn-ghost{background:transparent;border:1px solid var(--border);color:var(--muted)}
+  .btn-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+
+  /* TERMINAL */
+  .terminal{background:var(--surface);border:1px solid var(--border);font-family:var(--mono);font-size:.71rem;overflow:hidden}
+  .terminal-bar{background:var(--surface2);padding:.55rem 1rem;display:flex;align-items:center;gap:.5rem;border-bottom:1px solid var(--border)}
+  .t-dot{width:11px;height:11px;border-radius:50%}
+  .t-dot.red{background:#ff5f57}.t-dot.yellow{background:#febc2e}.t-dot.green{background:#28c840}
+  .terminal-title{font-size:.6rem;color:var(--muted);margin-left:.4rem;letter-spacing:.05em}
+  .terminal-body{padding:1.2rem;line-height:2.1}
+  .t-line{display:flex;gap:.6rem;flex-wrap:wrap}
+  .t-prompt{color:var(--cyan);flex-shrink:0}
+  .t-cmd{color:var(--text)}
+  .t-out{color:var(--muted);padding-left:.8rem}
+  .t-key{color:var(--violet2)}
+  .t-str{color:var(--amber)}
+  .t-num{color:var(--pink)}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+  .cursor-blink{display:inline-block;width:7px;height:13px;background:var(--cyan);animation:blink 1s infinite;vertical-align:text-bottom;margin-left:2px}
+
+  /* SECTIONS */
+  section{padding:5rem 0;border-bottom:1px solid var(--border)}
+  .section-header{display:flex;align-items:center;gap:1rem;margin-bottom:3rem}
+  .section-num{font-family:var(--mono);font-size:.62rem;color:var(--cyan);opacity:.6}
+  .section-title{font-size:1.55rem;font-weight:800;letter-spacing:-.02em}
+  .section-line{flex:1;height:1px;background:var(--border)}
+
+  /* CHAIN ROW */
+  .chain-row{display:flex;align-items:center;overflow-x:auto;padding-bottom:.75rem;margin-bottom:2.5rem;gap:0}
+  .block{background:var(--surface);border:1px solid var(--border);padding:1rem 1.2rem;min-width:150px;flex-shrink:0;transition:border-color .2s,background .2s;cursor:default}
+  .block:hover{border-color:var(--cyan);background:var(--surface2)}
+  .block-hash{font-family:var(--mono);font-size:.52rem;color:var(--muted);margin-bottom:.4rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .block-icon{font-size:1.2rem;margin-bottom:.3rem}
+  .block-label{font-family:var(--mono);font-size:.55rem;color:var(--cyan);margin-bottom:.2rem;letter-spacing:.1em}
+  .block-val{font-size:.82rem;font-weight:700;color:var(--text)}
+  .chain-link{width:36px;height:1px;background:var(--border);flex-shrink:0;position:relative}
+  .chain-link::after{content:'▶';position:absolute;right:-5px;top:-8px;color:var(--muted);font-size:9px}
+
+  /* SKILL GRID with logos */
+  .skill-matrix{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--border);border:1px solid var(--border)}
+  .skill-block{background:var(--surface);padding:1.4rem;position:relative;overflow:hidden}
+  .skill-block::before{content:'';position:absolute;top:0;left:0;width:2px;height:0;background:var(--cyan);transition:height .35s}
+  .skill-block:hover::before{height:100%}
+  .skill-block.web3::before{background:var(--violet2)}
+  .skill-block-title{font-family:var(--mono);font-size:.6rem;color:var(--cyan);letter-spacing:.15em;text-transform:uppercase;margin-bottom:1rem}
+  .skill-block.web3 .skill-block-title{color:var(--violet2)}
+  .skill-chips{display:flex;flex-wrap:wrap;gap:5px}
+
+  /* CHIP with logo */
+  .chip{font-family:var(--mono);font-size:.63rem;padding:4px 8px 4px 6px;background:var(--surface2);color:var(--text);border:1px solid var(--border);transition:all .15s;cursor:default;display:inline-flex;align-items:center;gap:5px}
+  .chip:hover{background:rgba(0,229,255,.06);border-color:rgba(0,229,255,.3);color:var(--cyan)}
+  .chip.web3{border-color:rgba(124,58,237,.25);color:var(--violet2)}
+  .chip.web3:hover{background:rgba(124,58,237,.08);border-color:rgba(167,139,250,.5)}
+  .chip-icon{width:13px;height:13px;display:inline-flex;align-items:center;justify-content:flex-start;flex-shrink:0}
+  .chip-icon svg{width:13px;height:13px}
+
+  /* EXPERIENCE */
+  .exp-timeline{position:relative;padding-left:2rem}
+  .exp-timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(180deg,var(--cyan),var(--violet2),transparent)}
+  .exp-item{position:relative;padding-bottom:3rem}
+  .exp-item::before{content:'';position:absolute;left:-2.37rem;top:.3rem;width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px rgba(0,229,255,.6)}
+  .exp-header{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;margin-bottom:.75rem}
+  .exp-role{font-size:1.05rem;font-weight:700;color:var(--text)}
+  .exp-company{font-family:var(--mono);font-size:.68rem;color:var(--cyan);margin-top:.2rem}
+  .exp-period{font-family:var(--mono);font-size:.63rem;color:var(--muted);border:1px solid var(--border);padding:3px 10px;flex-shrink:0}
+  .exp-bullets{list-style:none;padding:0}
+  .exp-bullets li{font-family:var(--mono);font-size:.73rem;color:var(--muted);padding:.3rem 0 .3rem 1.2rem;position:relative;line-height:1.75;border-bottom:1px solid rgba(30,41,59,.6)}
+  .exp-bullets li::before{content:'$';position:absolute;left:0;color:var(--cyan);font-weight:700}
+
+  /* PROJECTS */
+  .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1px;background:var(--border);border:1px solid var(--border)}
+  .project-card{background:var(--surface);padding:1.75rem;position:relative;overflow:hidden;transition:background .2s;cursor:default}
+  .project-card:hover{background:var(--surface2)}
+  .project-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--cyan),var(--violet2));transform:scaleX(0);transform-origin:left;transition:transform .3s}
+  .project-card:hover::after{transform:scaleX(1)}
+  .proj-num{font-family:var(--mono);font-size:.6rem;color:var(--amber);margin-bottom:.75rem}
+  .proj-name{font-size:1rem;font-weight:700;margin-bottom:.5rem}
+  .proj-desc{font-family:var(--mono);font-size:.7rem;color:var(--muted);line-height:1.75;margin-bottom:.75rem}
+  .proj-stack{font-family:var(--mono);font-size:.6rem;color:var(--cyan);letter-spacing:.04em}
+
+  /* EDUCATION */
+  .edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+  .edu-card{border:1px solid var(--border);padding:1.5rem;transition:border-color .2s}
+  .edu-card:hover{border-color:var(--cyan)}
+  .edu-period{font-family:var(--mono);font-size:.6rem;color:var(--cyan);margin-bottom:.5rem}
+  .edu-deg{font-size:.92rem;font-weight:700;margin-bottom:.3rem}
+  .edu-school{font-family:var(--mono);font-size:.67rem;color:var(--muted)}
+
+  /* CONTACT */
+  .contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+  .contact-info{font-family:var(--mono);font-size:.74rem;color:var(--muted);line-height:2.2}
+  .contact-info a{color:var(--cyan);text-decoration:none}
+  .contact-info a:hover{text-decoration:underline}
+  .gh-form{background:var(--surface);border:1px solid var(--border);padding:2rem}
+  .gh-form-title{font-family:var(--mono);font-size:.82rem;font-weight:700;color:var(--text);margin-bottom:1.75rem;text-align:center;letter-spacing:.05em}
+  .gh-form-title span{color:var(--cyan)}
+  .form-group{margin-bottom:1.2rem}
+  .form-label{display:block;font-family:var(--mono);font-size:.66rem;color:var(--muted);margin-bottom:.4rem;letter-spacing:.05em}
+  .form-input{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:.65rem .9rem;font-family:var(--mono);font-size:.76rem;outline:none;transition:border-color .2s,box-shadow .2s}
+  .form-input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,229,255,.07)}
+  .form-input::placeholder{color:#334155}
+  textarea.form-input{resize:vertical;min-height:100px}
+  .form-divider{height:1px;background:var(--border);margin:1.2rem 0}
+  .form-note{font-family:var(--mono);font-size:.6rem;color:var(--muted);text-align:center;margin-top:.9rem}
+
+  /* HASH TICKER */
+  .hash-ticker{font-family:var(--mono);font-size:.58rem;color:var(--border);overflow:hidden;padding:.4rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:0}
+  @keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+  .hash-inner{display:inline-block;animation:ticker 28s linear infinite;white-space:nowrap;color:#1e3a4a}
+
+  footer{padding:2rem 0;text-align:center;font-family:var(--mono);font-size:.63rem;color:var(--muted)}
+  footer span{color:var(--cyan)}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+  .fade-up{animation:fadeUp .65s ease forwards}
+  .delay-1{animation-delay:.1s;opacity:0}.delay-2{animation-delay:.2s;opacity:0}
+  .delay-3{animation-delay:.3s;opacity:0}.delay-4{animation-delay:.4s;opacity:0}
+  .delay-5{animation-delay:.55s;opacity:0}
+
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr}.terminal{display:none}.contact-wrap{grid-template-columns:1fr}}
+  @media(max-width:600px){.nav-links{display:none}.hero-name{font-size:2.8rem}}
+</style>
+</head>
+<body>
+<canvas id="chain-bg"></canvas>
+<div class="scanline"></div>
+<div class="cursor" id="cur"></div>
+<div class="cursor-dot" id="curDot"></div>
+<div id="root"></div>
+
+<script type="text/babel">
+const {useState,useEffect} = React;
+
+// ── SVG LOGOS ─────────────────────────────────────────────────────────────
+const LOGOS = {
+  'React': <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="2.5" fill="#61DAFB"/><ellipse cx="12" cy="12" rx="10" ry="3.5" stroke="#61DAFB" strokeWidth="1.2" fill="none"/><ellipse cx="12" cy="12" rx="10" ry="3.5" stroke="#61DAFB" strokeWidth="1.2" fill="none" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="3.5" stroke="#61DAFB" strokeWidth="1.2" fill="none" transform="rotate(120 12 12)"/></svg>,
+  'Next.js': <svg viewBox="0 0 24 24" fill="white"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm-1.5 5.5h2v5.5l4.5-5.5h2.5L14 14l5 7.5h-2.5l-3.8-5.5-2.2 2.5V21.5H9.5V7.5z"/></svg>,
+  'TypeScript': <svg viewBox="0 0 24 24"><rect width="24" height="24" rx="2" fill="#3178c6"/><path d="M13.5 15.5v1.7c.3.1.7.2 1.1.3.4.1.9.1 1.4.1.5 0 .9 0 1.3-.1.4-.1.8-.2 1.1-.4.3-.2.6-.5.7-.8.2-.3.3-.7.3-1.2 0-.3 0-.6-.1-.9-.1-.2-.2-.5-.4-.7-.2-.2-.4-.4-.7-.5-.3-.2-.6-.3-1-.5-.3-.1-.5-.2-.7-.3-.2-.1-.4-.2-.5-.3-.1-.1-.2-.2-.3-.3-.1-.1-.1-.2-.1-.4 0-.1 0-.3.1-.4.1-.1.2-.2.3-.3.1-.1.3-.1.4-.2.2 0 .4-.1.5-.1.4 0 .7 0 1 .1.3.1.6.2.9.4V9.4c-.3-.1-.6-.2-.9-.2-.3 0-.7-.1-1.1-.1-.5 0-.9.1-1.3.2-.4.1-.8.3-1.1.5-.3.2-.5.5-.7.8-.2.3-.3.7-.3 1.1 0 .6.2 1 .5 1.4.3.4.8.7 1.5 1 .3.1.6.2.8.3.2.1.4.2.6.3.2.1.3.2.4.4.1.1.1.3.1.5 0 .1 0 .3-.1.4-.1.1-.2.2-.3.3-.1.1-.3.1-.5.2-.2 0-.4.1-.6.1-.4 0-.8-.1-1.2-.2-.4-.2-.7-.4-1-.6zm-3.4-5H7v1.5H5v1.5h2v5.5h1.5v-5.5h2V10.5H10V9.5h.1z" fill="white"/></svg>,
+  'Vue.js': <svg viewBox="0 0 24 24"><path d="M24 1.61h-9.94L12 5.16 9.94 1.61H0l12 20.78L24 1.61zM12 14.08L5.16 2.23h4.43L12 6.41l2.41-4.18h4.43L12 14.08z" fill="#42b883"/></svg>,
+  'Angular': <svg viewBox="0 0 24 24"><path d="M12 2.5L3 6l1.5 13L12 22l7.5-3L21 6 12 2.5zm0 2.1l7 2.7-1.3 11L12 20 6.3 18.3 5 7.3 12 4.6zm0 3.4L8 15h1.5l.8-2h3.4l.8 2H16l-4-7zm0 2.1l1.2 2.9H10.8L12 10.1z" fill="#dd1b16"/></svg>,
+  'Tailwind': <svg viewBox="0 0 24 24"><path d="M12.001 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C13.666 10.618 15.027 12 18.001 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C16.337 6.182 14.976 4.8 12.001 4.8zm-6 7.2c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624 1.177 1.194 2.538 2.576 5.512 2.576 3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C10.337 13.382 8.976 12 6.001 12z" fill="#06b6d4"/></svg>,
+  'HTML5': <svg viewBox="0 0 24 24"><path d="M4.136 3h15.729l-1.431 16.14L12 21.5l-6.433-2.36L4.136 3zm10.632 9.887l.235-2.648H8.092l.373-4.176H12v-.001h4.246l-.254 2.849H10.43l.133 1.477h3.685l-.375 4.19L12 15.16l-1.87-.501-.12-1.336H7.936l.226 2.556L12 18.194l3.838-1.015.383-4.292h-1.453z" fill="#e34f26"/></svg>,
+  'SCSS': <svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm.432 13.254c-.715.373-1.446.558-2.166.555-.852-.002-1.555-.25-2.099-.74-.545-.49-.795-1.16-.745-2.001a3.5 3.5 0 011.077-2.301 3.36 3.36 0 012.391-.965c.737 0 1.287.194 1.643.58.356.386.5.908.43 1.563l-.02.184h-.98c.04-.43-.028-.758-.2-.98-.173-.222-.45-.333-.832-.333-.48 0-.876.19-1.186.572-.31.382-.484.868-.521 1.457-.037.578.08 1.01.35 1.296.27.286.652.43 1.145.43.6 0 1.134-.224 1.6-.672l.113.355zm2.568-6.13c-.26-.308-.66-.462-1.201-.462-.494 0-.9.132-1.22.395a1.68 1.68 0 00-.544.898c-.06.329-.022.592.114.789.135.196.386.348.75.455l.677.197c.305.09.5.2.588.33.088.13.1.298.032.503a1.06 1.06 0 01-.366.518c-.177.138-.39.207-.64.207-.309 0-.539-.08-.69-.24-.15-.16-.2-.386-.15-.678h-.98c-.066.455.038.835.313 1.139.274.304.668.456 1.182.456.52 0 .95-.14 1.291-.42.341-.28.553-.643.635-1.09.067-.376.02-.675-.14-.897-.16-.222-.444-.392-.85-.51l-.662-.193c-.278-.082-.46-.181-.548-.297-.087-.116-.1-.264-.037-.444.063-.18.179-.33.348-.45a.95.95 0 01.573-.178c.278 0 .487.072.626.215.14.143.187.343.143.6h.97c.06-.406-.028-.745-.264-1.052z" fill="#cc6699"/></svg>,
+  'Node.js': <svg viewBox="0 0 24 24"><path d="M12 1.85c-.27 0-.55.07-.78.2L3.78 6.35c-.48.28-.78.79-.78 1.33v8.64c0 .54.3 1.06.78 1.33l7.44 4.3c.23.13.5.2.78.2.28 0 .55-.07.78-.2l7.44-4.3c.48-.27.78-.79.78-1.33V7.68c0-.54-.3-1.06-.78-1.33L12.78 2.05c-.23-.13-.5-.2-.78-.2M12 4.37l6.3 3.63v7.26L12 19.89l-6.3-3.63V8l6.3-3.63" fill="#339933"/></svg>,
+  'Python': <svg viewBox="0 0 24 24"><path d="M11.97 2c-1.4.02-2.73.13-3.9.38-3.44.76-4.07 2.35-4.07 5.28v3.87h8.14v1.29H3.97c-2.36 0-4.43 1.42-5.08 4.12-.74 3.1-.77 5.03 0 8.27.57 2.41 1.93 4.12 4.29 4.12h2.77v-3.52c0-2.68 2.32-5.05 5.08-5.05h8.08c2.26 0 4.07-1.86 4.07-4.14V7.66c0-2.21-1.86-3.87-4.07-4.28-1.4-.26-2.85-.38-4.14-.38zM9.47 3.66c.84 0 1.52.69 1.52 1.54A1.53 1.53 0 019.47 6.7 1.53 1.53 0 017.95 5.2c0-.85.68-1.54 1.52-1.54z" fill="#3776ab"/><path d="M19.95 8.53v3.43c0 2.8-2.37 5.15-5.08 5.15H6.79c-2.22 0-4.07 1.9-4.07 4.14v7.74c0 2.21 1.92 3.51 4.07 4.14 2.58.76 5.06.9 8.08 0 2.04-.58 4.07-1.76 4.07-4.14V25.1H10.9v-1.29h12.15c2.36 0 3.24-1.64 4.07-4.12.85-2.54.82-4.99 0-8.27-.59-2.35-1.7-4.12-4.07-4.12h-3.1v1.23zM14.59 27.32c.85 0 1.53.69 1.53 1.54a1.53 1.53 0 01-1.53 1.53 1.52 1.52 0 01-1.52-1.53c0-.85.68-1.54 1.52-1.54z" fill="#ffd43b"/></svg>,
+  'Django': <svg viewBox="0 0 24 24"><path d="M11.5 2v6.5H13V2h-1.5zm0 7.5V24H13V9.5h-1.5zm4.5 0c0 2.5-1.5 4-4 4v1.5c3.3 0 5.5-2.2 5.5-5.5H16zm-9 0H6c0 3.3 2.2 5.5 5.5 5.5V13c-2.5 0-4-1.5-4-3.5z" fill="#092e20"/></svg>,
+  'Express': <svg viewBox="0 0 24 24"><path d="M24 18.588a1.529 1.529 0 01-1.895-.72l-3.45-4.771-.5-.667-4.003 5.444a1.466 1.466 0 01-1.802.708l5.158-6.92-4.798-6.251a1.595 1.595 0 011.9.666l3.576 4.83 3.596-4.81a1.435 1.435 0 011.788-.668L21.708 7.9l-2.522 3.283a.666.666 0 000 .994l4.804 6.412zM.002 11.576l.42-2.075c1.154-4.103 5.858-5.81 9.094-3.27 1.895 1.489 2.368 3.597 2.275 5.973H1.116C.943 16.447 4.005 19.009 7.92 17.7a4.078 4.078 0 002.582-2.876c.207-.666.548-.78 1.174-.588a5.417 5.417 0 01-2.589 3.957 6.272 6.272 0 01-7.306-.933 6.575 6.575 0 01-1.64-3.858c-.024-.301-.040-.601-.04-.826zm1.145-.05h9.138c-.069-3.99-2.719-6.746-4.39-6.083-2.682.447-4.53 3.26-4.748 6.083z" fill="#ffffff"/></svg>,
+  'GraphQL': <svg viewBox="0 0 24 24"><path d="M12 2.25l-8.66 5v10l8.66 5 8.66-5V7.25L12 2.25zm0 1.73l7.13 4.12-7.13 4.12-7.13-4.12L12 3.98zm-7.89 5.36L11.25 13v8.25L4.11 17.1V9.34zm9.14 11.91V13l7.14-3.66V17.1l-7.14 4.15z" fill="#e10098"/></svg>,
+  'REST APIs': <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="6" width="20" height="12" rx="2" stroke="#00e5ff" strokeWidth="1.2"/><path d="M6 12h12M12 8v8" stroke="#00e5ff" strokeWidth="1.2" strokeLinecap="round"/></svg>,
+  'Ethereum Node': <svg viewBox="0 0 24 24"><path d="M11.944 17.97L4.58 13.62 11.943 24l7.37-10.38-7.372 4.35h.003zM12.056 0L4.69 12.223l7.365 4.354 7.365-4.35L12.056 0z" fill="#627eea"/></svg>,
+  'Solana RPC': <svg viewBox="0 0 24 24"><path d="M4.38 16.72h15.24c.2 0 .39-.07.53-.21l1.52-1.57a.71.71 0 00-.53-1.21H5.9c-.2 0-.39.07-.53.21L3.85 15.5a.71.71 0 00.53 1.21zM4.38 3h15.24c.2 0 .39.07.53.21l1.52 1.57a.71.71 0 01-.53 1.21H5.9c-.2 0-.39-.07-.53-.21L3.85 4.21A.71.71 0 014.38 3zm0 6.86h15.24c.2 0 .39.07.53.21l1.52 1.57a.71.71 0 01-.53 1.21H5.9c-.2 0-.39-.07-.53-.21L3.85 11.07a.71.71 0 01.53-1.21z" fill="#9945ff"/></svg>,
+  'Bitcoin Core': <svg viewBox="0 0 24 24"><path d="M23.638 14.904c-1.602 6.425-8.113 10.34-14.542 8.736C2.67 22.05-1.244 15.525.362 9.105 1.962 2.67 8.475-1.243 14.9.358c6.43 1.605 10.342 8.115 8.738 14.548v-.002zm-6.35-4.613c.24-1.59-.974-2.45-2.64-3.03l.54-2.153-1.315-.33-.525 2.107c-.345-.087-.705-.167-1.064-.25l.526-2.127-1.32-.33-.54 2.165c-.285-.067-.565-.132-.84-.2l-1.815-.45-.35 1.407s.975.225.955.236c.535.136.63.486.615.766l-1.477 5.92c-.075.166-.24.406-.614.314.015.02-.96-.24-.96-.24l-.66 1.51 1.71.426.93.242-.54 2.19 1.32.327.54-2.17c.36.1.705.19 1.05.273l-.51 2.154 1.32.33.545-2.19c2.24.427 3.93.257 4.64-1.774.57-1.637-.03-2.58-1.217-3.196.854-.193 1.5-.76 1.68-1.93h.01zm-3.01 4.22c-.404 1.64-3.157.75-4.05.53l.72-2.9c.896.23 3.757.67 3.33 2.37zm.41-4.24c-.37 1.49-2.662.735-3.405.55l.654-2.64c.744.18 3.137.524 2.75 2.084v.006z" fill="#f7931a"/></svg>,
+  'Web3.js': <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#f16822" strokeWidth="1.2"/><path d="M8 12h8M12 8l4 4-4 4" stroke="#f16822" strokeWidth="1.2" strokeLinecap="round"/></svg>,
+  'Ethers.js': <svg viewBox="0 0 24 24"><path d="M11.944 17.97L4.58 13.62 11.943 24l7.37-10.38-7.372 4.35h.003zM12.056 0L4.69 12.223l7.365 4.354 7.365-4.35L12.056 0z" fill="#a78bfa"/></svg>,
+  'Smart Contracts': <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="#a78bfa" strokeWidth="1.2"/><path d="M7 8h10M7 12h6M7 16h8" stroke="#a78bfa" strokeWidth="1.2" strokeLinecap="round"/></svg>,
+  'DeFi': <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#a78bfa" strokeWidth="1.2"/><path d="M9 14s.5 2 3 2 3-2 3-2M9.5 9.5h.01M14.5 9.5h.01" stroke="#a78bfa" strokeWidth="1.5" strokeLinecap="round"/></svg>,
+  'NFT': <svg viewBox="0 0 24 24" fill="none"><polygon points="12,2 22,8 22,16 12,22 2,16 2,8" stroke="#a78bfa" strokeWidth="1.2"/><path d="M9 12l2 2 4-4" stroke="#a78bfa" strokeWidth="1.2" strokeLinecap="round"/></svg>,
+  'React Native': <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="2.5" fill="#61DAFB"/><ellipse cx="12" cy="12" rx="10" ry="3.5" stroke="#61DAFB" strokeWidth="1.1" fill="none"/><ellipse cx="12" cy="12" rx="10" ry="3.5" stroke="#61DAFB" strokeWidth="1.1" fill="none" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="3.5" stroke="#61DAFB" strokeWidth="1.1" fill="none" transform="rotate(120 12 12)"/></svg>,
+  'Flutter': <svg viewBox="0 0 24 24"><path d="M13.9 2.01L3.9 12l3.09 3.09 13-13.08h-6.09zm.1 9l-4.94 4.94 4.94 4.94h6.06l-4.94-4.94 4.94-4.94H14z" fill="#027dfd"/></svg>,
+  'AWS': <svg viewBox="0 0 24 24"><path d="M7.17 8.4c0-.36.04-.65.11-.88.08-.22.2-.47.36-.73.06-.09.08-.18.08-.26 0-.11-.07-.22-.2-.33l-.67-.45c-.1-.06-.19-.09-.27-.09-.11 0-.21.05-.32.16-.15.17-.28.35-.39.54a4.37 4.37 0 00-.34.69 3.89 3.89 0 00-.14 1.09c0 .76.13 1.41.4 1.96.27.55.6.99 1 1.33.4.34.81.58 1.24.73.43.15.82.22 1.17.22.49 0 .91-.07 1.26-.21a2.59 2.59 0 001.69-2.47c0-.62-.16-1.16-.48-1.63a3.2 3.2 0 00-1.2-1.05l-.72-.37a2.58 2.58 0 01-.72-.56c-.16-.2-.24-.44-.24-.73zm8.47.91c-.1-.32-.25-.6-.42-.85-.17-.24-.37-.44-.6-.6a1.42 1.42 0 00-.8-.24c-.17 0-.34.02-.51.07-.17.05-.33.12-.49.21l-.2.11c-.06.04-.1.06-.13.06-.07 0-.1-.04-.1-.14v-.39c0-.09-.03-.16-.1-.21a.44.44 0 00-.26-.08h-.95c-.1 0-.18.03-.24.08-.06.06-.09.13-.09.22v6.93c0 .1.03.17.1.22.06.06.14.09.24.09h.97c.1 0 .18-.03.24-.09.06-.05.09-.13.09-.22V11.2c0-.37.04-.67.12-.9.08-.22.19-.4.33-.52.14-.13.29-.22.46-.27.17-.05.34-.08.52-.08.19 0 .37.03.54.08.17.05.32.14.43.25.12.12.2.27.26.44.06.17.09.37.09.6v3.63c0 .09.03.17.09.22.06.06.14.09.24.09h.97c.1 0 .18-.03.24-.09.06-.05.09-.13.09-.22V11.2c0-.37-.04-.67-.12-.9-.09-.22-.21-.4-.36-.52z" fill="#ff9900"/></svg>,
+  'Docker': <svg viewBox="0 0 24 24"><path d="M13.98 11.08h2.12v-2h-2.12v2zm-2.99 0H13v-2h-2.01v2zm-2.99 0h2v-2h-2v2zm-3 0h2.01v-2H5v2zm-2.99 0h2v-2h-2v2zm5.99-2.99h2v-2.01H8v2.01zm3 0H13V5.09h-2.01v3zm-2.99 0h2V5.09h-2v3zM21.99 12c-.06-.04-1.36-.97-3.18-.64-.34-2.05-1.82-3.04-1.89-3.09l-.38-.24-.27.36c-.34.45-.67 1.22-.72 2.08-.09 1.43.38 2.31.64 2.76C14.58 13.63 12 13.3 12 13.3L2.5 13c-.19 4.24 2.74 7 5.5 7 1.5 0 3.1-.41 4.5-1.81 1.4-1.4 2.5-4.19 2.5-4.19h.01c.5 0 1 .28 1.19.44.57.44 1.04 1.11 1.3 1.56zM1 12h2.01v-2H1v2z" fill="#2496ed"/></svg>,
+  'Git': <svg viewBox="0 0 24 24"><path d="M23.546 10.93L13.067.452c-.604-.603-1.582-.603-2.188 0L8.708 2.627l2.76 2.76c.645-.215 1.379-.07 1.889.441.516.515.658 1.258.438 1.9l2.658 2.66c.645-.223 1.387-.078 1.9.435.721.72.721 1.884 0 2.604-.719.719-1.881.719-2.6 0-.539-.541-.674-1.337-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348.713.721.713 1.883 0 2.6-.719.721-1.889.721-2.609 0-.719-.719-.719-1.879 0-2.598.182-.18.387-.316.605-.406V8.835c-.217-.091-.424-.222-.604-.403-.545-.545-.676-1.342-.396-2.009L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477c.604.604 1.582.604 2.186 0l10.43-10.43c.605-.603.605-1.582 0-2.187" fill="#f05032"/></svg>,
+  'Linux': <svg viewBox="0 0 24 24"><path d="M12.504 0c-.155 0-.315.008-.48.021-4.226.333-3.105 4.807-3.17 6.298-.076 1.092-.3 1.953-1.05 3.02-.885 1.051-2.127 2.75-2.716 4.521-.278.832-.41 1.684-.287 2.489a.424.424 0 00-.11.135c-.26.268-.45.6-.663.839-.199.199-.485.267-.797.4-.313.136-.658.269-.864.68-.09.189-.136.394-.132.602 0 .199.027.4.055.536.058.399.116.728.04.97-.249.68-.28 1.145-.106 1.484.174.334.535.47.93.601.426.133.898.268 1.219.535.322.292.259.664.418 1.06.147.395.557.73 1.05.81.147.025.297.035.445.035.352 0 .692-.06.945-.171.024-.013.048-.013.072-.026.158.172.38.31.612.396.156.06.322.088.49.088.292 0 .6-.1.817-.34.216-.245.32-.604.277-.985-.01-.105-.022-.207-.032-.295l-.008-.042c.024-.019.055-.038.078-.061l.105-.109.196.158.15.112c.2.15.4.325.58.485.362.318.8.613 1.317.704.35.062.702.092 1.05.092.32 0 .64-.025.956-.078l.167-.034c.303-.063.48-.156.665-.249.179-.093.35-.19.57-.274l.247-.095c.14-.055.285-.107.405-.177.244-.14.38-.336.422-.55.04-.215-.012-.429-.112-.607a1.036 1.036 0 00-.43-.41c-.25-.12-.545-.17-.857-.17-.26 0-.532.037-.806.097-.313.07-.615.163-.896.285a7.35 7.35 0 00-.78.416c.102-.428.126-.839.144-1.218.027-.58.028-1.108-.005-1.532-.08-.924-.284-1.7-.527-2.38-.432-1.234-.99-2.25-1.506-3.082-.52-.83-.992-1.476-1.38-1.975-.38-.5-.658-.856-.86-1.095-.28-.33-.365-.527-.37-.647.002-.075.012-.13.03-.185a1.82 1.82 0 01.27-.532c.174-.228.408-.44.672-.65.26-.21.55-.42.826-.654.275-.237.54-.5.742-.815a2.36 2.36 0 00.376-.987c.045-.276.04-.573.046-.859.014-.57.083-1.15.207-1.708.123-.57.32-1.139.537-1.705.218-.565.466-1.12.766-1.618.306-.497.67-.933 1.092-1.261.213-.163.446-.29.68-.364.25-.08.49-.085.73-.082l.002-.005c.004-.126.023-.42.038-.58a.43.43 0 00-.063-.28.506.506 0 00-.235-.177c-.233-.098-.49-.118-.767-.118" fill="#fcc624"/></svg>,
+  'Nginx': <svg viewBox="0 0 24 24"><path d="M12 0L1.605 6v12L12 24l10.395-6V6L12 0zm-.004 3.47l6.9 3.95v7.905L12 19.21l-6.9-3.885V7.42l6.896-3.95z" fill="#009639"/></svg>,
+  'Vercel': <svg viewBox="0 0 24 24"><path d="M24 22.525H0l12-21.05 12 21.05z" fill="white"/></svg>,
+  'PostgreSQL': <svg viewBox="0 0 24 24"><path d="M17.128 0a10.134 10.134 0 00-2.755.403l-.063.02A10.922 10.922 0 0012.6.258C11.422.238 10.41.524 9.594 1 8.77.721 7.403.656 6.205 1.uruguay C2.083 2.324 0 4.895 0 8.5c0 2.808 1.186 5.465 3.093 7.474 1.915 2.02 4.72 3.29 7.907 3.29a11.3 11.3 0 00 1.71-.13l.12-.02V18.5a.8.8 0 00.8.8h2.4a.8.8 0 00.8-.8v-1.83l.12.03c.565.13 1.14.2 1.71.2 3.187 0 5.992-1.27 7.907-3.29C23.814 13.965 25 11.308 25 8.5c0-3.605-2.083-6.176-6.205-7.499a8.845 8.845 0 00-1.667-.001z" fill="#336791"/></svg>,
+  'MongoDB': <svg viewBox="0 0 24 24"><path d="M17.193 9.555c-1.264-5.58-4.252-7.414-4.573-8.115-.28-.394-.53-.954-.735-1.44-.036.495-.055.685-.523 1.184-.723.566-4.438 3.682-4.74 10.02-.282 5.912 4.27 9.435 4.888 9.884l.07.05A73.49 73.49 0 0111.91 24h.481c.114-1.032.284-2.056.51-3.07.417-.296.604-.463.85-.693a11.342 11.342 0 003.639-8.464c.01-.814-.052-1.594-.197-2.218z" fill="#47a248"/></svg>,
+  'MySQL': <svg viewBox="0 0 24 24"><path d="M16.405 5.501c-.115 0-.193.014-.274.033v.013h.014c.054.104.146.18.214.273.054.107.1.214.154.32l.014-.015c.094-.066.14-.172.14-.333-.04-.047-.046-.094-.08-.14-.04-.055-.117-.08-.182-.15zM5.77 18.695h-.927a50.854 50.854 0 00-.27-4.41h-.006l-1.41 4.41H2.45l-1.4-4.41h-.006a72.892 72.892 0 00-.27 4.41H0c.085-1.588.198-3.265.34-5.006h1.14l1.36 4.2h.006l1.37-4.2h1.11c.144 1.732.256 3.408.34 5.006zm4.02-.08a35.55 35.55 0 00-1.58-4.925h.989c.336 1.16.745 2.44 1.19 3.7h.006c.393-1.27.817-2.556 1.22-3.7h.953c-.588 1.748-1.094 3.382-1.564 4.924H9.79zM19.61 18.695h-1.03l-2.133-3.747h-.006v3.748h-.918v-5.006h1.03l2.133 3.7h.006v-3.7h.92v5.005zm-7.39-4.36h-.89v2.756c0 .352.16.513.46.513.13 0 .25-.02.334-.04l.08.69a2.178 2.178 0 01-.654.1c-.42 0-.733-.1-.946-.3-.2-.19-.3-.5-.3-.94v-2.78h-.5v-.645h.5v-.856l.9-.267v1.122h.916v.646z" fill="#4479a1"/></svg>,
+  'Firebase': <svg viewBox="0 0 24 24"><path d="M5.229 11.933L7.169 2.31c.058-.286.425-.362.593-.116l2.095 3.068-4.628 6.671zm2.31 3.065L10.169 7.3c.196-.326.682-.29.835.06l4.576 10.043-7.041-2.405zm-1.77-2.117l7.285-12.502c.17-.293.578-.248.682.07L16.88 6.5 5.77 12.881z" fill="#ffa000"/><path d="M5.229 11.933l-.84 1.127 4.351 7.44 6.03-10.53-3.196-5.566-6.345 7.529z" fill="#f57c00"/><path d="M8.77 20.5l7.11-2.5-6.03-10.73-1.08 12.23z" fill="#ffca28"/></svg>,
+  'Redis': <svg viewBox="0 0 24 24"><path d="M10.934 9.291c1.929.82 3.172.75 4.73.05 1.559-.7 1.73-1.178 3.425-.447l.36.17-3.79 1.586-.002.003c.001 0-2.327.953-4.742-.04L6.38 8.997c1.626.719 2.625.474 4.554 1.293zM5.667 8.43l4.555 1.627c1.929.82 3.172.75 4.73.05 1.558-.7 1.73-1.178 3.425-.447l.36.17L15 11.357l-.002.003c0 0-2.327.953-4.742-.04L5.63 9.695c-.003-.002-1.56-.7-.963-1.265zM11.9 5.997c1.929.82 3.172.75 4.73.05 1.558-.7 1.73-1.178 3.425-.447l.36.17-3.79 1.586-.002.003c0 0-2.327.953-4.742-.04L7.347 5.693c1.626.719 2.624.474 4.553 1.304z" fill="#d82c20"/></svg>,
+  'Supabase': <svg viewBox="0 0 24 24"><path d="M11.9 1.036c-.015-.986-1.26-1.41-1.874-.637L.764 12.05C.131 12.876.71 14.033 1.748 14.033h7.18l.012 8.931c.015.986 1.26 1.41 1.874.637l9.262-11.652c.633-.826.054-1.983-.984-1.983h-7.18L11.9 1.036z" fill="#3ecf8e"/></svg>,
+  'C / C++': <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#00599c" strokeWidth="1.2"/><text x="7" y="16" fontSize="8" fill="#00599c" fontFamily="monospace" fontWeight="bold">C++</text></svg>,
+  'Expo': <svg viewBox="0 0 24 24"><path d="M0 12C0 5.373 5.373 0 12 0s12 5.373 12 12-5.373 12-12 12S0 18.627 0 12zm12.976-2.314c.49.773.98 1.546 1.47 2.32-.492.774-.983 1.547-1.473 2.32-.492-.774-.982-1.547-1.472-2.32.49-.774.982-1.547 1.475-2.32zM7.5 9.68l2.943 4.638L7.5 18.956H9.4l1.987-3.08 1.99 3.08h1.9l-2.943-4.638 2.943-4.638H13.37l-1.988 3.08-1.99-3.08H7.5z" fill="#000020"/></svg>,
+  'Android': <svg viewBox="0 0 24 24"><path d="M17.523 15.343a.847.847 0 01-.848-.845.847.847 0 01.848-.845.847.847 0 01.848.845.847.847 0 01-.848.845m-11.046 0a.847.847 0 01-.848-.845.847.847 0 01.848-.845.847.847 0 01.848.845.847.847 0 01-.848.845m11.4-5.99l1.68-2.91a.35.35 0 00-.127-.476.349.349 0 00-.477.126l-1.7 2.94A10.498 10.498 0 0012 7.977c-1.712 0-3.343.43-4.753 1.196L5.547 6.093a.35.35 0 00-.477-.126.35.35 0 00-.127.476l1.682 2.91C3.788 10.69 1.928 13.348 1.928 16.464h20.144c0-3.116-1.861-5.774-4.195-7.111" fill="#3ddc84"/></svg>,
+  'iOS': <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" fill="#555"/></svg>,
+  'PWA': <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="3" width="20" height="14" rx="2" stroke="#5b21b6" strokeWidth="1.2"/><path d="M8 21h8M12 17v4" stroke="#5b21b6" strokeWidth="1.2" strokeLinecap="round"/></svg>,
+  'CI/CD': <svg viewBox="0 0 24 24" fill="none"><circle cx="6" cy="12" r="3" stroke="#00e5ff" strokeWidth="1.2"/><circle cx="18" cy="6" r="3" stroke="#00e5ff" strokeWidth="1.2"/><circle cx="18" cy="18" r="3" stroke="#00e5ff" strokeWidth="1.2"/><path d="M9 12h3M15 7.5l-3 3M15 16.5l-3-3" stroke="#00e5ff" strokeWidth="1.2" strokeLinecap="round"/></svg>,
+};
+
+function Logo({name}){
+  const svg = LOGOS[name];
+  if(!svg) return null;
+  return <span className="chip-icon">{svg}</span>;
+}
+
+// ── DATA ──────────────────────────────────────────────────────────────────
+const DATA = {
+  name: ['Obam', 'Olohu'],
+  bio: `Full stack developer at the intersection of blockchain infrastructure and modern web. I deploy and manage crypto nodes across Ethereum, Solana, and Bitcoin — then build the React interfaces that make Web3 feel human.`,
+  contact: {
+    email: 'olohuobam@gmail.com',
+    phone: '+234 806 715 1976',
+    location: 'Akure, Ondo State, Nigeria',
+    github: 'https://github.com/olohuobam',
+    linkedin: 'https://www.linkedin.com/in/obam-olohu-b04b43270/',
+    twitter: 'https://twitter.com/DgreatBam',
+  },
+  skills: [
+    {name:'Frontend', items:['React','Next.js','TypeScript','Vue.js','Angular','Tailwind','SCSS','HTML5']},
+    {name:'Backend', items:['Node.js','Python','Django','Express','REST APIs','GraphQL','C / C++']},
+    {name:'Web3 / Crypto', items:['Ethereum Node','Solana RPC','Bitcoin Core','Web3.js','Ethers.js','Smart Contracts','DeFi','NFT'], web3:true},
+    {name:'Mobile', items:['React Native','Expo','Flutter','Android','iOS','PWA']},
+    {name:'Cloud & DevOps', items:['AWS','Docker','CI/CD','Git','Linux','Nginx','Vercel']},
+    {name:'Databases', items:['PostgreSQL','MongoDB','MySQL','Firebase','Redis','Supabase']},
+  ],
+  experience: [
+    {
+      role:'Senior Blockchain & Full Stack Developer',
+      company:'ChainForge Labs',
+      period:'2022 — Present',
+      bullets:[
+        'Lead node infrastructure across Ethereum and Solana networks — setup, syncing, security hardening, and uptime monitoring.',
+        'Built React dashboards for real-time validator monitoring and on-chain analytics with WebSocket live data feeds.',
+        'Developed REST + GraphQL APIs bridging raw RPC node data to client-facing dApp interfaces.',
+        'Architected full-stack workspace reservation system used across hub portfolio of Web3 startups.',
+        'Built and deployed headless React storefronts increasing conversion by 50%.',
+        'Mentored junior devs in Web3 fundamentals, node ops, and frontend architecture.',
+      ]
+    },
+    {
+      role:'Full Stack Web3 Developer',
+      company:'NexBlock Technologies',
+      period:'2020 — 2022',
+      bullets:[
+        'Built and maintained DeFi interfaces using React and Web3.js — wallet integrations, on-chain reads, smooth UX flows.',
+        'Managed Bitcoin and EVM-compatible node deployments handling thousands of daily RPC requests.',
+        'Architected backend services with Node.js and Express ensuring reliable node communication and data sync.',
+        'Delivered pixel-perfect GitHub UI clone integrating live GraphQL API data.',
+        'Implemented technical SEO strategies growing organic traffic significantly.',
+      ]
+    },
+    {
+      role:'Frontend Developer & SEO Specialist',
+      company:'Freelance (Fiverr · Upwork · LinkedIn)',
+      period:'2019 — 2020',
+      bullets:[
+        'Remodeled DeevBody Nigeria e-commerce store — WordPress, Elementor, WooCommerce.',
+        'Built bespoke HTML/CSS/JS sites with animations, video embeds, and accessible forms.',
+        'Delivered sales funnels and online course platforms generating recurring revenue for clients.',
+      ]
+    },
+  ],
+  projects: [
+    {num:'01',name:'Ethereum Node Dashboard',desc:'Real-time validator monitoring interface with block explorer, peer map, and sync status — React + WebSocket RPC.',stack:'React · Node.js · Web3.js · WebSocket',type:'web3'},
+    {num:'02',name:'Workspace Reservation System',desc:'Full-stack booking platform for TEHub Africa — real-time availability, user auth, admin dashboard.',stack:'React · Node.js · PostgreSQL · REST API',type:'fullstack'},
+    {num:'03',name:'DeFi Portfolio Tracker',desc:'Multi-wallet DeFi interface aggregating on-chain positions across Ethereum and Solana with live price feeds.',stack:'React · Ethers.js · Solana/web3.js · GraphQL',type:'web3'},
+    {num:'04',name:'DeevBody Nigeria',desc:'Rebranded e-commerce store for hair and skincare with SEO optimization that doubled organic sales.',stack:'WordPress · WooCommerce · Elementor · SEO',type:'fullstack'},
+    {num:'05',name:'GitHub Profile Clone',desc:'Pixel-perfect GitHub UI integrating live GraphQL API for contribution data and repo stats.',stack:'HTML · SCSS · GraphQL · GitHub API',type:'fullstack'},
+    {num:'06',name:'NFT Minting Interface',desc:'Web3 minting dApp with wallet connect, gas estimation, and live mint progress for ERC-721 collection.',stack:'React · Ethers.js · IPFS · MetaMask',type:'web3'},
+  ],
+  education: [
+    {period:'2023 — 2027',deg:'B.Tech, Computer Science',school:'FUTA — Federal University of Technology Akure'},
+    {period:'2022 — 2025',deg:'Full-Stack Software Engineering Nanodegree',school:'ALX Africa / Udacity — Fully Funded Scholarship'},
+    {period:'2021',deg:'NFT & Web3 Fundamentals',school:'Udemy — Full Course Certificate'},
+    {period:'2021',deg:'Responsive Web Dev with Bootstrap',school:'ALISON — Certificate of Completion'},
+  ]
+};
+
+const CHAIN_BLOCKS = [
+  {icon:'⬡',label:'BLOCK #1',val:'React'},
+  {icon:'⬡',label:'BLOCK #2',val:'Node.js'},
+  {icon:'⬡',label:'BLOCK #3',val:'Solana RPC'},
+  {icon:'⬡',label:'BLOCK #4',val:'ETH Node'},
+  {icon:'⬡',label:'BLOCK #5',val:'PostgreSQL'},
+  {icon:'⬡',label:'BLOCK #6',val:'Docker'},
+  {icon:'⬡',label:'BLOCK #7',val:'Web3.js'},
+];
+
+const HASHES=['0x4a2f8b1c3d','0xb8e7f2a9c1','0x1d5c9e3f7a','0x9f2b6d4e8c','0x7a3e1f9b2d','0xc5d8f1a4e7','0x3b9f5c2d8e','0x6e1a4b7f2c'];
+function hashTicker(){
+  const items=[...HASHES,...HASHES,...HASHES,...HASHES];
+  return items.map((h,i)=>`${h}... · BLOCK #${(920000+i*137).toLocaleString()} · GAS: ${(21000+i*3).toLocaleString()} · `).join('  ');
+}
+
+// ── CANVAS ────────────────────────────────────────────────────────────────
+function ChainCanvas(){
+  useEffect(()=>{
+    const canvas=document.getElementById('chain-bg');
+    const ctx=canvas.getContext('2d');
+    let W,H,nodes=[],animId;
+    function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+    resize();window.addEventListener('resize',resize);
+    for(let i=0;i<55;i++) nodes.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*2+.8});
+    function draw(){
+      ctx.clearRect(0,0,W,H);
+      for(let i=0;i<nodes.length;i++) for(let j=i+1;j<nodes.length;j++){
+        const dx=nodes[i].x-nodes[j].x,dy=nodes[i].y-nodes[j].y,d=Math.sqrt(dx*dx+dy*dy);
+        if(d<170){ctx.beginPath();ctx.strokeStyle=`rgba(0,229,255,${.1*(1-d/170)})`;ctx.lineWidth=.4;ctx.moveTo(nodes[i].x,nodes[i].y);ctx.lineTo(nodes[j].x,nodes[j].y);ctx.stroke();}
+      }
+      nodes.forEach(n=>{
+        ctx.beginPath();ctx.arc(n.x,n.y,n.r,0,Math.PI*2);
+        ctx.fillStyle='rgba(0,229,255,.45)';ctx.fill();
+        n.x+=n.vx;n.y+=n.vy;
+        if(n.x<0||n.x>W)n.vx*=-1;if(n.y<0||n.y>H)n.vy*=-1;
+      });
+      animId=requestAnimationFrame(draw);
+    }
+    draw();
+    return()=>{cancelAnimationFrame(animId);window.removeEventListener('resize',resize);};
+  },[]);
+  return null;
+}
+
+function Cursor(){
+  useEffect(()=>{
+    const cur=document.getElementById('cur'),dot=document.getElementById('curDot');
+    const move=e=>{cur.style.left=e.clientX-7+'px';cur.style.top=e.clientY-7+'px';dot.style.left=e.clientX-2+'px';dot.style.top=e.clientY-2+'px';};
+    window.addEventListener('mousemove',move);
+    return()=>window.removeEventListener('mousemove',move);
+  },[]);
+  return null;
+}
+
+function Terminal(){
+  const lines=[
+    {type:'cmd',prompt:'obam@node:~$',cmd:' whoami'},
+    {type:'out',val:'obam_olohu // web3_fullstack_dev'},
+    {type:'cmd',prompt:'obam@node:~$',cmd:' cat profile.json'},
+    {type:'json',key:'role',val:'"Crypto Node Engineer"'},
+    {type:'json',key:'stack',val:'["React","Node.js","Solana","ETH"]'},
+    {type:'json',key:'location',val:'"Akure, Nigeria"'},
+    {type:'json',key:'available',val:'true'},
+    {type:'json',key:'blk_height',val:'19_847_201'},
+    {type:'cmd',prompt:'obam@node:~$',cmd:' node --status'},
+    {type:'out',val:'● synced · peers: 48 · latency: 12ms'},
+  ];
+  return (
+    <div className="terminal">
+      <div className="terminal-bar">
+        <div className="t-dot red"/><div className="t-dot yellow"/><div className="t-dot green"/>
+        <span className="terminal-title">node@chainforge:~/portfolio</span>
+      </div>
+      <div className="terminal-body">
+        {lines.map((l,i)=>(
+          <div className="t-line" key={i}>
+            {l.type==='cmd'&&<><span className="t-prompt">{l.prompt}</span><span className="t-cmd">{l.cmd}</span></>}
+            {l.type==='out'&&<span className="t-out">{l.val}</span>}
+            {l.type==='json'&&<span className="t-out">&nbsp;&nbsp;<span className="t-key">"{l.key}"</span>: <span className="t-str">{l.val}</span></span>}
+          </div>
+        ))}
+        <div className="t-line"><span className="t-prompt">obam@node:~$</span><span className="t-cmd"> <span className="cursor-blink"/></span></div>
+      </div>
+    </div>
+  );
+}
+
+function ContactForm(){
+  const [form,setForm]=useState({name:'',email:'',subject:'',msg:''});
+  const [sent,setSent]=useState(false);
+  const handle=e=>setForm({...form,[e.target.name]:e.target.value});
+  const submit=e=>{
+    e.preventDefault();
+    // mailto action
+    const body=`Name: ${form.name}\nEmail: ${form.email}\nSubject: ${form.subject}\n\nMessage:\n${form.msg}`;
+    window.location.href=`mailto:olohuobam@gmail.com?subject=${encodeURIComponent(form.subject||'Portfolio Inquiry')}&body=${encodeURIComponent(body)}`;
+    setSent(true);
+  };
+  return (
+    <div className="gh-form">
+      <div className="gh-form-title">// <span>init_contact</span>()</div>
+      {sent?(
+        <div style={{fontFamily:'var(--mono)',fontSize:'.78rem',color:'var(--cyan)',textAlign:'center',padding:'2rem 0'}}>
+          ✓ &nbsp;Message transmitted to the chain.<br/>
+          <span style={{color:'var(--muted)',fontSize:'.63rem'}}>TX routing to olohuobam@gmail.com...</span>
+        </div>
+      ):(
+        <form onSubmit={submit}>
+          <div className="form-group">
+            <label className="form-label">Username (your name)</label>
+            <input className="form-input" name="name" value={form.name} onChange={handle} placeholder="satoshi_nakamoto" required/>
+          </div>
+          <div className="form-group">
+            <label className="form-label">Email address</label>
+            <input className="form-input" name="email" type="email" value={form.email} onChange={handle} placeholder="you@web3.xyz" required/>
+          </div>
+          <div className="form-group">
+            <label className="form-label">Subject</label>
+            <input className="form-input" name="subject" value={form.subject} onChange={handle} placeholder="node_infrastructure_project"/>
+          </div>
+          <div className="form-divider"/>
+          <div className="form-group">
+            <label className="form-label">Message</label>
+            <textarea className="form-input" name="msg" value={form.msg} onChange={handle} placeholder="// describe your project or opportunity..." required/>
+          </div>
+          <button className="btn btn-primary" style={{width:'100%',justifyContent:'center'}} type="submit">
+            ⬡ &nbsp;Sign &amp; Send Transaction
+          </button>
+          <div className="form-note">Sends directly to olohuobam@gmail.com · no rug pulls.</div>
+        </form>
+      )}
+    </div>
+  );
+}
+
+function App(){
+  const ticker=hashTicker();
+  return (
+    <>
+      <ChainCanvas/><Cursor/>
+
+      {/* NAV */}
+      <nav>
+        <div className="nav-inner">
+          <div className="nav-logo">⬡ <span>0x</span>OBAM.DEV</div>
+          <div className="nav-links">
+            <a href="#skills">Stack</a>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+          </div>
+          <div className="nav-status"><div className="pulse-dot"/>OPEN TO WORK</div>
+        </div>
+      </nav>
+
+      {/* HERO */}
+      <section className="hero">
+        <div className="container">
+          <div className="hero-grid">
+            <div>
+              <p className="hero-eyebrow fade-up delay-1">Full Stack · Web3 · Crypto Node Operator</p>
+              <h1 className="hero-name fade-up delay-2">{DATA.name[0]}<span className="last">{DATA.name[1]}</span></h1>
+              <p className="hero-bio fade-up delay-3"><span className="hi">// </span>{DATA.bio}</p>
+              <div className="hero-tags fade-up delay-4">
+                {['Ethereum','Solana','Bitcoin Core','React','Node.js','Web3.js','DeFi','NFT','RPC Nodes'].map((t,i)=>(
+                  <span className={`tag ${i<4?'cyan':'violet'}`} key={t}>{t}</span>
+                ))}
+              </div>
+              <div className="hero-cta fade-up delay-5">
+                <a className="btn btn-primary" href="#contact">⬡ &nbsp;Initiate Contact</a>
+                <a className="btn btn-ghost" href="https://github.com/olohuobam" target="_blank">⬡ &nbsp;GitHub</a>
+                <a className="btn btn-ghost" href="https://www.linkedin.com/in/obam-olohu-b04b43270/" target="_blank">⬡ &nbsp;LinkedIn</a>
+              </div>
+            </div>
+            <Terminal/>
+          </div>
+        </div>
+      </section>
+
+      {/* HASH TICKER */}
+      <div className="hash-ticker"><div className="hash-inner">{ticker}{ticker}</div></div>
+
+      {/* SKILLS */}
+      <section id="skills">
+        <div className="container">
+          <div className="section-header">
+            <span className="section-num">01</span>
+            <h2 className="section-title">Tech Stack</h2>
+            <div className="section-line"/>
+          </div>
+          {/* Chain of blocks */}
+          <div className="chain-row">
+            {CHAIN_BLOCKS.map((b,i)=>(
+              <React.Fragment key={b.val}>
+                <div className="block">
+                  <div className="block-hash">0x{(Math.abs(Math.sin(i)*1e8)|0).toString(16)}...</div>
+                  <div className="block-icon">{b.icon}</div>
+                  <div className="block-label">{b.label}</div>
+                  <div className="block-val">{b.val}</div>
+                </div>
+                {i<CHAIN_BLOCKS.length-1&&<div className="chain-link"/>}
+              </React.Fragment>
+            ))}
+          </div>
+          {/* Skill matrix with logos */}
+          <div className="skill-matrix">
+            {DATA.skills.map(s=>(
+              <div className={`skill-block${s.web3?' web3':''}`} key={s.name}>
+                <div className="skill-block-title">{s.name}</div>
+                <div className="skill-chips">
+                  {s.items.map(it=>(
+                    <span className={`chip${s.web3?' web3':''}`} key={it}>
+                      <Logo name={it}/>{it}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* EXPERIENCE */}
+      <section id="experience">
+        <div className="container">
+          <div className="section-header">
+            <span className="section-num">02</span>
+            <h2 className="section-title">Experience</h2>
+            <div className="section-line"/>
+          </div>
+          <div className="exp-timeline">
+            {DATA.experience.map(e=>(
+              <div className="exp-item" key={e.company}>
+                <div className="exp-header">
+                  <div>
+                    <div className="exp-role">{e.role}</div>
+                    <div className="exp-company">⬡ {e.company}</div>
+                  </div>
+                  <div className="exp-period">{e.period}</div>
+                </div>
+                <ul className="exp-bullets">{e.bullets.map((b,i)=><li key={i}>{b}</li>)}</ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* PROJECTS */}
+      <section id="projects">
+        <div className="container">
+          <div className="section-header">
+            <span className="section-num">03</span>
+            <h2 className="section-title">Selected Projects</h2>
+            <div className="section-line"/>
+          </div>
+          <div className="projects-grid">
+            {DATA.projects.map(p=>(
+              <div className="project-card" key={p.num}>
+                <div className="proj-num">{p.num} // {p.type}</div>
+                <div className="proj-name">{p.name}</div>
+                <div className="proj-desc">{p.desc}</div>
+                <div className="proj-stack">{p.stack}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* EDUCATION */}
+      <section>
+        <div className="container">
+          <div className="section-header">
+            <span className="section-num">04</span>
+            <h2 className="section-title">Education &amp; Certs</h2>
+            <div className="section-line"/>
+          </div>
+          <div className="edu-grid">
+            {DATA.education.map(e=>(
+              <div className="edu-card" key={e.deg}>
+                <div className="edu-period">{e.period}</div>
+                <div className="edu-deg">{e.deg}</div>
+                <div className="edu-school">{e.school}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CONTACT */}
+      <section id="contact">
+        <div className="container">
+          <div className="section-header">
+            <span className="section-num">05</span>
+            <h2 className="section-title">Contact</h2>
+            <div className="section-line"/>
+          </div>
+          <div className="contact-wrap">
+            <div>
+              <div className="contact-info">
+                <div style={{color:'var(--cyan)',marginBottom:'.5rem'}}>// obam olohu · web3 fullstack</div>
+                <br/>
+                <div>📧 &nbsp;<a href="mailto:olohuobam@gmail.com">olohuobam@gmail.com</a></div>
+                <div>📞 &nbsp;+234 806 715 1976</div>
+                <div>📍 &nbsp;Akure, Ondo State, Nigeria</div>
+                <br/>
+                <div>⬡ &nbsp;<a href="https://github.com/olohuobam" target="_blank">github.com/olohuobam</a></div>
+                <div>⬡ &nbsp;<a href="https://www.linkedin.com/in/obam-olohu-b04b43270/" target="_blank">linkedin.com/in/obam-olohu</a></div>
+                <div>⬡ &nbsp;<a href="https://twitter.com/DgreatBam" target="_blank">twitter.com/DgreatBam</a></div>
+              </div>
+              <div style={{border:'1px solid rgba(0,229,255,.2)',padding:'1rem 1.5rem',display:'flex',alignItems:'center',gap:'1rem',flexWrap:'wrap',marginTop:'2rem'}}>
+                <div className="pulse-dot"/>
+                <span style={{fontFamily:'var(--mono)',fontSize:'.7rem',color:'var(--text)'}}>
+                  Open to Web3 teams, protocol projects &amp; ambitious startups.
+                </span>
+              </div>
+            </div>
+            <ContactForm/>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div className="container">
+          <p>⬡ &nbsp;<span>Obam Olohu</span> · Built on React · Deployed on the edge<br/>
+          <span style={{opacity:.45}}>0xOBAM · block #{(19847201).toLocaleString()} · all rights reserved · {new Date().getFullYear()}</span></p>
+        </div>
+      </footer>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
