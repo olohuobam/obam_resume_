@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Obam Olohu — Web3 Full Stack Engineer</title>
+<title>Obam Olohu — Full Stack Engineer</title>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet"/>
 <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
 <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
@@ -249,24 +249,48 @@ function Logo({name}){
 // ── DATA ──────────────────────────────────────────────────────────────────
 const DATA = {
   name: ['Obam', 'Olohu'],
-  bio: `Full stack developer at the intersection of blockchain infrastructure and modern web. I deploy and manage crypto nodes across Ethereum, Solana, and Bitcoin — then build the React interfaces that make Web3 feel human.`,
+  bio: `Full stack developer shipping production apps for paying clients — subscription platforms, SaaS, AI-powered products and Web3 interfaces. I build end to end with Next.js, React, TypeScript and Supabase, and I deploy and manage crypto nodes across Ethereum, Solana and Bitcoin.`,
   contact: {
     email: 'olohuobam@gmail.com',
     phone: '+234 806 715 1976',
     location: 'Akure, Ondo State, Nigeria',
     github: 'https://github.com/olohuobam',
-    linkedin: 'https://www.linkedin.com/in/obam-olohu-b04b43270/',
+    linkedin: 'https://www.linkedin.com/in/obamolohu/',
     twitter: 'https://twitter.com/DgreatBam',
   },
   skills: [
-    {name:'Frontend', items:['React','Next.js','TypeScript','Vue.js','Angular','Tailwind','SCSS','HTML5']},
-    {name:'Backend', items:['Node.js','Python','Django','Express','REST APIs','GraphQL','C / C++']},
+    {name:'Frontend', items:['React','Next.js','TypeScript','Vue.js','Angular','Tailwind','SCSS','HTML5','GSAP','Three.js','Framer Motion','shadcn/ui']},
+    {name:'Backend', items:['Node.js','Python','Django','Express','REST APIs','GraphQL','C / C++','Supabase Edge Functions','Prisma','NextAuth','Stripe','NOWPayments','Claude API','Webhooks']},
     {name:'Web3 / Crypto', items:['Ethereum Node','Solana RPC','Bitcoin Core','Web3.js','Ethers.js','Smart Contracts','DeFi','NFT'], web3:true},
     {name:'Mobile', items:['React Native','Expo','Flutter','Android','iOS','PWA']},
-    {name:'Cloud & DevOps', items:['AWS','Docker','CI/CD','Git','Linux','Nginx','Vercel']},
+    {name:'Cloud & DevOps', items:['AWS','Docker','CI/CD','Git','Linux','Nginx','Vercel','Cloudflare','Bash']},
     {name:'Databases', items:['PostgreSQL','MongoDB','MySQL','Firebase','Redis','Supabase']},
   ],
   experience: [
+    {
+      role:'Lead Full-Stack Developer',
+      company:'Excellence Estate LLC — Juice Bunny (US client)',
+      period:'2026 — Present',
+      bullets:[
+        'Sole developer of Juice Bunny, an 18+ creator subscription and live-streaming platform, built from scratch on HTML/CSS/JS, Vercel serverless functions and Supabase across a 17-phase roadmap.',
+        'Built crypto subscription billing on NOWPayments: invoice creation, an IPN webhook that verifies HMAC-SHA512 signatures, and server-side plan activation with expiry dates.',
+        'Shipped auth (email + Google OAuth), creator applications and profiles, fan-to-creator chat, video player, live-stream pages, a store with orders and checkout, and a live-data admin panel.',
+        'Added an AI support chatbot (Claude Haiku), SendGrid transactional email, and legal/compliance pages (2257, DMCA, privacy, terms).',
+      ]
+    },
+    {
+      role:'Freelance Full-Stack Developer',
+      company:'Direct clients & agency subcontracts',
+      period:'2024 — Present',
+      bullets:[
+        'Melody Medicine — designed and built a music therapy app for people living with dementia, now a running business: personalised Spotify playlists from a person\u2019s past (Spotify Web API, OAuth, Supabase).',
+        'NUMOREÉ — designed and built a popular premium virtual phone number SaaS: Next.js 14, Prisma, PostgreSQL, Supabase, RingBoost Partner API, Stripe, NextAuth.',
+        'Butterfly SZN — AI-personalised PDF product: quiz → Shopify payment → Claude API generation → branded PDF → Klaviyo email delivery.',
+        'CardValues — redesigned a 13-tool Next.js 16 card-collecting platform with Tailwind v4, GSAP and Framer Motion.',
+        'Marvy Global Digital Hub — built and launched an online tutoring platform on Next.js with a custom domain.',
+        'Business websites for Get It Gone Junk Removal (NY/NJ/CT), Umoja Services Inc. and Hotel L\u2019Afrique.',
+      ]
+    },
     {
       role:'Senior Blockchain & Full Stack Developer',
       company:'ChainForge Labs',
@@ -304,16 +328,22 @@ const DATA = {
     },
   ],
   projects: [
-    {num:'01',name:'Ethereum Node Dashboard',desc:'Real-time validator monitoring interface with block explorer, peer map, and sync status — React + WebSocket RPC.',stack:'React · Node.js · Web3.js · WebSocket',type:'web3'},
-    {num:'02',name:'Workspace Reservation System',desc:'Full-stack booking platform for TEHub Africa — real-time availability, user auth, admin dashboard.',stack:'React · Node.js · PostgreSQL · REST API',type:'fullstack'},
-    {num:'03',name:'DeFi Portfolio Tracker',desc:'Multi-wallet DeFi interface aggregating on-chain positions across Ethereum and Solana with live price feeds.',stack:'React · Ethers.js · Solana/web3.js · GraphQL',type:'web3'},
-    {num:'04',name:'DeevBody Nigeria',desc:'Rebranded e-commerce store for hair and skincare with SEO optimization that doubled organic sales.',stack:'WordPress · WooCommerce · Elementor · SEO',type:'fullstack'},
-    {num:'05',name:'GitHub Profile Clone',desc:'Pixel-perfect GitHub UI integrating live GraphQL API for contribution data and repo stats.',stack:'HTML · SCSS · GraphQL · GitHub API',type:'fullstack'},
-    {num:'06',name:'NFT Minting Interface',desc:'Web3 minting dApp with wallet connect, gas estimation, and live mint progress for ERC-721 collection.',stack:'React · Ethers.js · IPFS · MetaMask',type:'web3'},
+    {num:'01',name:'Juice Bunny',desc:'Creator subscription & live-streaming platform with crypto billing (NOWPayments webhooks), chat, store, admin panel and an AI support bot.',stack:'HTML/JS · Supabase · Vercel Functions · NOWPayments · Claude',type:'fullstack'},
+    {num:'02',name:'Melody Medicine',desc:'Music therapy app for people living with dementia — generates personalised Spotify playlists of songs from their past. Live business.',stack:'Spotify Web API · OAuth · Supabase',type:'fullstack'},
+    {num:'03',name:'NUMOREÉ',desc:'Premium virtual phone number SaaS with number marketplace, Stripe checkout and RingBoost Partner API integration.',stack:'Next.js 14 · Prisma · PostgreSQL · Stripe · NextAuth',type:'fullstack'},
+    {num:'04',name:'Butterfly SZN',desc:'AI-personalised PDF product: quiz, Shopify payment, Claude generation, branded PDF and Klaviyo delivery.',stack:'Shopify · Claude API · Supabase · Klaviyo',type:'fullstack'},
+    {num:'05',name:'Headphone Configurator',desc:'Interactive 3D product configurator with real-time material and colour changes.',stack:'Next.js · TypeScript · Three.js',type:'fullstack'},
+    {num:'06',name:'Alesh Terminal',desc:'My own Unix shell written in C at ALX — command parsing, PATH lookup, fork/execve and built-ins.',stack:'C · Linux · Bash',type:'fullstack'},
+    {num:'07',name:'Ethereum Node Dashboard',desc:'Real-time validator monitoring interface with block explorer, peer map, and sync status — React + WebSocket RPC.',stack:'React · Node.js · Web3.js · WebSocket',type:'web3'},
+    {num:'08',name:'Workspace Reservation System',desc:'Full-stack booking platform for TEHub Africa — real-time availability, user auth, admin dashboard.',stack:'React · Node.js · PostgreSQL · REST API',type:'fullstack'},
+    {num:'09',name:'DeFi Portfolio Tracker',desc:'Multi-wallet DeFi interface aggregating on-chain positions across Ethereum and Solana with live price feeds.',stack:'React · Ethers.js · Solana/web3.js · GraphQL',type:'web3'},
+    {num:'10',name:'DeevBody Nigeria',desc:'Rebranded e-commerce store for hair and skincare with SEO optimization that doubled organic sales.',stack:'WordPress · WooCommerce · Elementor · SEO',type:'fullstack'},
+    {num:'11',name:'GitHub Profile Clone',desc:'Pixel-perfect GitHub UI integrating live GraphQL API for contribution data and repo stats.',stack:'HTML · SCSS · GraphQL · GitHub API',type:'fullstack'},
+    {num:'12',name:'NFT Minting Interface',desc:'Web3 minting dApp with wallet connect, gas estimation, and live mint progress for ERC-721 collection.',stack:'React · Ethers.js · IPFS · MetaMask',type:'web3'},
   ],
   education: [
     {period:'2023 — 2027',deg:'B.Tech, Computer Science',school:'FUTA — Federal University of Technology Akure'},
-    {period:'2022 — 2025',deg:'Full-Stack Software Engineering Nanodegree',school:'ALX Africa / Udacity — Fully Funded Scholarship'},
+    {period:'2021 — 2023',deg:'Software Engineering Programme (Full-Stack) — Completed',school:'ALX Africa / Udacity — Fully Funded Scholarship'},
     {period:'2021',deg:'NFT & Web3 Fundamentals',school:'Udemy — Full Course Certificate'},
     {period:'2021',deg:'Responsive Web Dev with Bootstrap',school:'ALISON — Certificate of Completion'},
   ]
