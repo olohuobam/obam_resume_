@@ -2,7 +2,7 @@
 
 > Crypto Node Engineer · React Developer · Full Stack Web3 Builder
 
-Live site: **[olohuobam.github.io/portfolio](https://olohuobam.github.io/portfolio)**
+Live site: **[olohuobam.github.io/obam_resume_/](https://olohuobam.github.io/obam_resume_/)**
 
 ---
 
@@ -76,7 +76,7 @@ git push -u origin main
 
 Then go to **Settings → Pages → Branch: main → Save**.
 
-Site goes live at `https://olohuobam.github.io/portfolio` within ~2 minutes.
+Site goes live at `https://olohuobam.github.io/obam_resume_/` within ~2 minutes.
 
 ---
 
