@@ -57,6 +57,11 @@ section{padding:clamp(4rem,9vw,8rem) var(--pad)}
 .job h3 a{text-decoration:none}.job h3 a:hover{text-decoration:underline}
 .role{color:var(--soft);margin:.35rem 0 .8rem}
 .with{margin-top:.8rem;font-size:.9375rem;color:var(--soft)}
+.three{background:var(--deep);color:#fff}
+.three .pair{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;margin-top:3rem}
+.three img{display:block;width:100%;height:auto;border:1px solid #2c5a44;margin-bottom:1.1rem}
+.three p{color:#cfe2d7;margin-top:.4rem}
+.three h3{font-size:1.5rem}
 .past{background:var(--pale)}
 .past ol{list-style:none;padding:0;margin-top:3rem}
 .past ol>li{display:grid;grid-template-columns:11rem 1fr;gap:.25rem 2rem;padding:1.4rem 0;border-top:1px solid #a9c4b5}
@@ -80,7 +85,7 @@ footer li a{display:inline-block;padding:.35rem 0}
 h1{font-size:clamp(2.9rem,14vw,6rem)}
 .yard{min-height:22rem}
 .hint{text-align:left}
-.fixes dl div{grid-template-columns:1fr}
+.fixes dl div,.three .pair{grid-template-columns:1fr}
 .job,.job.lead,.job.lead:nth-child(even){grid-column:1/-1;grid-template-columns:1fr;gap:1.1rem}
 .job.lead:nth-child(even) .shot{order:0}
 .jobs{gap:3.25rem}
@@ -94,7 +99,7 @@ h1{font-size:clamp(2.9rem,14vw,6rem)}
 <div class="bar"><strong>Obam Olohu</strong><nav aria-label="Main"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#tools">Tools</a><a href="#contact">Contact</a></nav></div>
 <div class="pitch"><h1>Built in Akure. Running in Florida, Dubai and beyond.</h1>
 <p>I’m a full-stack developer focused on Python, cloud and AI backends. Companies run on what I build: payments, APIs, databases and the product around them.</p>
-<a class="go" href="#work">See the work</a><a class="mail" href="mailto:olohuobam@gmail.com">Email me</a></div>
+<a class="go" href="#work">See the work</a><a class="mail" href="Obam-Olohu-Resume.pdf">Download resume</a></div>
 <div class="yard"><div id="crates" role="img" aria-label="A 3D stack of shipping crates, each showing a website Obam worked on"></div><p class="hint">Drag to turn the stack. Pick a crate to open its project.</p></div>
 </header>
 <main>
@@ -116,6 +121,10 @@ h1{font-size:clamp(2.9rem,14vw,6rem)}
 <article id="life-on-lifes-terms" class="job"><a class="shot" href="https://www.lifeonlifesterms.net" target="_blank" rel="noopener"><img src="shots/life-on-lifes-terms.jpg" width="900" height="506" alt="Life on Life’s Terms website" loading="lazy"></a><div><h3><a href="https://www.lifeonlifesterms.net" target="_blank" rel="noopener">Life on Life’s Terms</a></h3><p class="role">Web developer</p><p>My first client, in 2019. A nonprofit in Georgia, US, that supports people through addiction recovery and life after prison.</p><p class="with">Website and SEO</p></div></article>
 <article id="juice-bunny" class="job"><a class="shot" href="https://juicebunnytv.com" target="_blank" rel="noopener"><img src="shots/juice-bunny.jpg" width="900" height="506" alt="Juice Bunny (18+) website" loading="lazy"></a><div><h3><a href="https://juicebunnytv.com" target="_blank" rel="noopener">Juice Bunny (18+)</a></h3><p class="role">Lead developer for Excellence Estate LLC</p><p>A subscription platform for creators. I built the accounts, chat, store, admin panel, gated video and crypto billing on my own.</p><p class="with">Built with Supabase, Vercel Functions, NOWPayments, Claude API</p></div></article>
 <article id="beast" class="job"><a class="shot" href="https://mrbeastonsol.com" target="_blank" rel="noopener"><img src="shots/beast.jpg" width="900" height="506" alt="Beast website" loading="lazy"></a><div><h3><a href="https://mrbeastonsol.com" target="_blank" rel="noopener">Beast</a></h3><p class="role">Web developer</p><p>The website for a community token on Solana.</p><p class="with">Built with Web3</p></div></article>
+</div></section>
+<section id="three-d" class="three"><h2>3D in the browser</h2><div class="pair">
+<article><img src="shots/g63-explorer.jpg" width="1000" height="562" loading="lazy" alt="3D model of a G63 with labelled parts"><h3>G63 parts explorer</h3><p>Turn the car and pick a point to learn about its exterior, interior and mechanical parts. A personal project, not affiliated with Brabus.</p></article>
+<article><img src="shots/headphone-configurator.jpg" width="1000" height="562" loading="lazy" alt="3D headphones with a red headband and white earcups"><h3>Headphone configurator</h3><p>Shoppers change colours and materials and see the product update live. Built with Next.js, Three.js, React Three Fiber and GSAP.</p></article>
 </div></section>
 <section id="experience" class="past"><h2>Experience</h2><ol>
 <li><span class="when">2026 to now</span><div><h3>Lead full-stack developer</h3><p class="role">Excellence Estate LLC, US client</p><p>Sole developer of a creator subscription platform.</p></div></li>
@@ -139,7 +148,7 @@ h1{font-size:clamp(2.9rem,14vw,6rem)}
 </main>
 <footer id="contact"><h2>Have something that needs building?</h2><p>I’m open to backend and AI work, and to a six-month industrial training placement in 2027.</p>
 <a class="go" href="mailto:olohuobam@gmail.com">Email olohuobam@gmail.com</a>
-<ul><li><a href="tel:+2348067151976">+234 806 715 1976</a></li><li><a href="https://www.linkedin.com/in/obamolohu/">LinkedIn</a></li><li><a href="https://github.com/olohuobam">GitHub</a></li><li><a href="https://twitter.com/DgreatBam">X</a></li></ul></footer>
+<ul><li><a href="Obam-Olohu-Resume.pdf">Download resume (PDF)</a></li><li><a href="tel:+2348067151976">+234 806 715 1976</a></li><li><a href="https://www.linkedin.com/in/obamolohu/">LinkedIn</a></li><li><a href="https://github.com/olohuobam">GitHub</a></li><li><a href="https://twitter.com/DgreatBam">X</a></li></ul></footer>
 <script src="scene.js" defer></script>
 </body>
 </html>
