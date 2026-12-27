@@ -32,18 +32,21 @@ h1,h2{font-stretch:68%;font-weight:800;line-height:.95;letter-spacing:-.012em;te
 h2{font-size:clamp(2.5rem,6vw,5rem);max-width:16ch}
 h3{font-size:1.25rem;line-height:1.2;font-weight:700}
 p{max-width:62ch}
-.hero{background:var(--green);color:#fff;min-height:100svh;display:grid;grid-template:auto 1fr/minmax(0,5fr) minmax(0,7fr);overflow:hidden}
+.hero{background:var(--green);color:#fff;min-height:100svh;display:grid;grid-template:auto auto 1fr/minmax(0,5fr) minmax(0,7fr);overflow:hidden}
 .bar{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between;padding:1.5rem var(--pad)}
 .bar strong{font-weight:700}
 .bar nav{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem}
 .bar a{padding:.35rem 0}
-.pitch{align-self:center;padding:1rem 0 4rem var(--pad);position:relative;z-index:1}
-h1{font-size:clamp(3rem,6.6vw,7rem)}
-.pitch p{font-size:1.1875rem;margin:1.75rem 0 2rem;max-width:40ch}
+h1{grid-column:1/-1;padding:0 calc(var(--pad) - .03em);font-size:21.2vw;line-height:.8;letter-spacing:-.02em;white-space:nowrap;margin-top:.02em}
+.pitch{align-self:end;padding:2.5rem 0 3.5rem var(--pad);position:relative;z-index:1}
+.pitch p{font-size:1.125rem;margin:1.1rem 0 0;max-width:40ch}
+.pitch .line{font-size:clamp(1.75rem,2.9vw,2.75rem);font-weight:750;font-stretch:80%;line-height:1.08;margin:0;max-width:17ch;text-wrap:balance}
+.pitch .open{color:var(--yellow);font-weight:700}
+.pitch .go{margin-top:1.75rem}
 .go{display:inline-block;background:var(--yellow);color:var(--deep);font-weight:700;padding:.9rem 1.4rem;text-decoration:none}
 .go:hover{background:#fff}
-.mail{display:inline-block;padding:.9rem 0;margin-left:1.5rem}
-.yard{position:relative;min-height:26rem;display:flex;flex-direction:column}
+.mail{color:inherit;display:inline-block;padding:.9rem 0;margin-left:1.5rem}
+.yard{position:relative;min-height:26rem;margin-top:-7vw;display:flex;flex-direction:column}
 #crates{flex:1;min-height:0;position:relative;touch-action:pan-y;cursor:grab;user-select:none}
 #crates canvas{position:absolute;inset:0;display:block;-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
 #crates.flat{background:url(shots/approvedin.jpg) center/80% no-repeat;cursor:auto}
@@ -53,11 +56,29 @@ section{padding:clamp(4rem,9vw,8rem) var(--pad)}
 .how dl{display:grid;grid-template-columns:1fr 1fr;gap:3rem 4rem;margin-top:3rem}
 .how dt{font-size:clamp(1.75rem,3vw,2.5rem);font-weight:800;font-stretch:75%;line-height:1.05;margin-bottom:.6rem}
 .how dd{max-width:46ch;font-size:1.125rem}
-.own{background:var(--deep);color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:3rem 5rem;align-items:center}
-.own p{margin-top:1.25rem;font-size:1.125rem;color:#dcebe2}.own .go{margin-top:2rem}
-.own table{width:100%;border-collapse:collapse;font-size:1.125rem}.own caption{text-align:left;padding-bottom:.75rem;color:#dcebe2}
-.own td,.own th{padding:.85rem 1rem .85rem 0;border-top:1px solid #2c5a44;text-align:left;font-weight:400}
-.own td{font-weight:700;white-space:nowrap;padding-right:0}.own .ok{color:var(--yellow)}
+.try{background:var(--deep);color:#fff}
+.try>p{margin-top:1.25rem;font-size:1.1875rem;color:#dcebe2}
+.desk{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:2rem 4rem;margin-top:2.75rem}
+.picks{list-style:none;padding:0;border-top:1px solid #2c5a44}
+.picks button{font:inherit;font-size:1.1875rem;color:#fff;background:none;border:0;border-bottom:1px solid #2c5a44;width:100%;text-align:left;padding:.75rem 0;cursor:pointer}
+.picks button:hover{text-decoration:underline;text-underline-offset:.2em}
+.picks button[aria-pressed=true]{background:var(--yellow);color:var(--deep);font-weight:700;padding-left:1rem}
+button:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+#answer{background:#fff;color:var(--deep);padding:clamp(1.5rem,3.5vw,3rem);display:flex;flex-direction:column}
+#answer p{font-size:1.1875rem;max-width:46ch}
+#answer .big{font-size:clamp(3rem,7.5vw,6.5rem);font-weight:800;font-stretch:70%;line-height:.9;margin:auto 0 1rem;padding-top:1.5rem;color:#a62b12}
+#answer .big.yes{color:var(--green)}
+#answer table{width:100%;border-collapse:collapse}#answer th,#answer td{text-align:left;padding:.7rem 0;border-top:1px solid #c3d5ca;font-weight:400}#answer td{font-weight:700}
+.tale{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem 3.5rem;margin-top:3.5rem}
+.tale dt{font-weight:700;font-size:1.25rem;margin-bottom:.4rem}
+.try .tale dd,.try .foot{color:#dcebe2}
+.foot{margin-top:2.5rem}.foot a{margin-right:1.5rem}
+.case{display:grid;grid-template-columns:7fr 5fr;gap:2rem 4rem;align-items:end}
+.case.flip{background:var(--pale);grid-template-columns:5fr 7fr}.case.flip .shot{order:2}
+.case h2{font-size:clamp(2.5rem,5vw,4.25rem)}.case h2 a{text-decoration:none}.case h2 a:hover{text-decoration:underline}
+.case .sum{font-size:1.1875rem;margin-top:1rem}
+.case .tale{grid-column:1/-1;order:3;margin-top:1.5rem;border-top:3px solid var(--deep);padding-top:1.75rem}
+.case .foot{grid-column:1/-1;order:4;margin-top:.5rem}
 .app{display:grid;grid-template-columns:2fr 3fr;gap:3rem 5rem;align-items:center}
 .app p{margin-top:1.25rem;font-size:1.125rem}
 .phones{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.6rem,1.6vw,1.5rem);align-items:start}
@@ -72,13 +93,9 @@ section{padding:clamp(4rem,9vw,8rem) var(--pad)}
 .fixes dd{max-width:52ch;font-size:1.125rem}
 .jobs{display:grid;grid-template-columns:repeat(6,1fr);gap:4.5rem 2.5rem;margin-top:3.5rem}
 .job{grid-column:span 2}
-.job.lead{grid-column:1/-1;display:grid;grid-template-columns:7fr 5fr;gap:3rem;align-items:end}
-.job.lead:nth-child(even){grid-template-columns:5fr 7fr}
-.job.lead:nth-child(even) .shot{order:2}
 .shot{display:block;border:1px solid #b9cdc1}
 .shot img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top}
 .job h3{font-size:1.5rem;margin-top:1.1rem}
-.job.lead h3{font-size:clamp(2rem,3.6vw,3.25rem);font-stretch:75%;font-weight:800;line-height:1;margin:0}
 .job h3 a{text-decoration:none}.job h3 a:hover{text-decoration:underline}
 .role{color:var(--soft);margin:.35rem 0 .8rem}
 .with{margin-top:.8rem;font-size:.9375rem;color:var(--soft)}
@@ -105,51 +122,49 @@ footer p{margin:1.5rem 0 2rem;font-size:1.1875rem}
 footer ul{list-style:none;padding:0;margin-top:3rem;display:flex;flex-wrap:wrap;gap:.5rem 2rem}
 footer li a{display:inline-block;padding:.35rem 0}
 @media(max-width:900px){
-.hero{grid-template:auto auto 1fr/1fr}
-.pitch{padding:1.5rem var(--pad) 1rem}
-h1{font-size:clamp(2.9rem,14vw,6rem)}
-.yard{min-height:22rem}
+.hero{grid-template:auto auto auto 1fr/1fr}.pitch{padding:1.75rem var(--pad) 1rem}
+.yard{min-height:22rem;margin-top:0}
 .hint{text-align:left}
-.fixes dl div,.three .pair,.how dl,.own,.app{grid-template-columns:1fr}
-.job,.job.lead,.job.lead:nth-child(even){grid-column:1/-1;grid-template-columns:1fr;gap:1.1rem}
-.job.lead:nth-child(even) .shot{order:0}
+.fixes dl div,.three .pair,.how dl,.app,.desk,.tale,.case,.case.flip{grid-template-columns:1fr}
+.job{grid-column:1/-1}.case.flip .shot{order:0}.tale{gap:1.75rem;margin-top:2.5rem}#answer{min-height:21rem;scroll-margin-top:1rem}
 .jobs{gap:3.25rem}
 }
-@media(min-width:601px) and (max-width:900px){.job:not(.lead){grid-column:span 3}}
-@media(max-width:600px){.bar nav{gap:.25rem .95rem;font-size:.9375rem}.past ol>li{grid-template-columns:1fr}.clients{columns:1}.mail{margin-left:1.1rem}}
+@media(min-width:601px) and (max-width:900px){.job{grid-column:span 3}}
+@media(max-width:600px){.bar nav{gap:.25rem .95rem;font-size:.9375rem}.past ol>li{grid-template-columns:1fr}.clients{columns:1}.mail{margin-left:0;display:block;padding-bottom:0}.foot a{display:block;margin:0 0 .6rem}}
 </style>
 </head>
 <body>
 <header class="hero">
-<div class="bar"><strong>Obam Olohu</strong><nav aria-label="Main"><a href="#kudiguard">Kudiguard</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#tools">Tools</a><a href="#contact">Contact</a></nav></div>
-<div class="pitch"><h1>Obam Olohu builds products in Nigeria for the world.</h1>
-<p>I’m an international developer based in Akure. I build products, bring them to market, help them sell and keep their payments secure, for clients in the US, Dubai and Nigeria.</p>
-<a class="go" href="#work">See the work</a><a class="mail" href="Obam-Olohu-Resume.pdf">Download resume</a></div>
+<div class="bar"><strong>Akure, Nigeria</strong><nav aria-label="Main"><a href="#kudiguard">Kudiguard</a><a href="#melody-medicine">Case studies</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#tools">Tools</a><a href="#contact">Contact</a></nav></div>
+<h1>Obam Olohu</h1>
+<div class="pitch"><p class="line">I build products, bring them to market and protect their payments.</p>
+<p>International developer in Nigeria, working with clients in the US, Dubai and at home. Mainly backend, with Python, cloud and AI.</p>
+<p class="open">Open to a six-month SIWES placement in 2027</p>
+<a class="go" href="Obam-Olohu-Resume.pdf">Download resume</a><a class="mail" href="#kudiguard">Try to cheat my product</a></div>
 <div class="yard"><div id="crates" role="img" aria-label="A 3D stack of shipping crates, each showing a website Obam worked on"></div><p class="hint">Drag to turn the stack. Pick a crate to open its project.</p></div>
 </header>
 <main>
-<section class="how"><h2>From idea to paying customers</h2><dl>
-<div><dt>I build it</dt><dd>Database, backend, frontend and payments. Ten client products are live below.</dd></div>
-<div><dt>I bring it to market</dt><dd>Its own domain, a clear page, and keyword research so the right buyers find it. I have done SEO since 2019.</dd></div>
-<div><dt>I help it sell</dt><dd>SEO that doubled organic sales for DeevBody Nigeria, and storefronts that raised conversion by 50% at ChainForge Labs.</dd></div>
-<div><dt>I secure it</dt><dd>Signed payment messages, expiring video links and server-side checks. I also built a product just for this.</dd></div></dl></section>
-<section id="kudiguard" class="own"><div><h2>Kudiguard checks every payment before you deliver</h2><p>My own product. Shops that take cards and crypto trust a message that says “paid”. That message can be fake, repeated or for the wrong amount. Kudiguard checks it, matches it to the order, and answers one question: is it safe to deliver?</p><p>Built with Python and FastAPI. Works with Stripe and NOWPayments. Early version, not used with real money yet.</p><a class="go" href="kudiguard/">Try to cheat it</a></div>
-<table><caption>What it does with each payment</caption><tbody><tr><th scope="row">Full payment</th><td class="ok">Deliver</td></tr><tr><th scope="row">Forged message</th><td>Reject</td></tr><tr><th scope="row">Too little Bitcoin</th><td>Hold</td></tr><tr><th scope="row">Paid twice</th><td>Refund one</td></tr><tr><th scope="row">Edited records</th><td>Show where</td></tr></tbody></table></section>
+<section id="kudiguard" class="try"><h2>Kudiguard. Try to cheat it.</h2><p>A shop is waiting for 49.99 USD. Pick a way to pay, or a way to steal. My product decides whether the shop should deliver.</p>
+<div class="desk"><ul class="picks" id="picks"></ul><div id="answer" aria-live="polite"><table><tbody><tr><th scope="row">Full payment</th><td>Deliver</td></tr><tr><th scope="row">Forged message</th><td>Rejected</td></tr><tr><th scope="row">Too little Bitcoin</th><td>Hold the order</td></tr><tr><th scope="row">Paid twice</th><td>Refund one</td></tr><tr><th scope="row">Edited records</th><td>Tampering found</td></tr></tbody></table></div></div>
+<dl class="tale"><div><dt>The problem</dt><dd>Shops trust a message that says “paid”. It can be fake, repeated or for the wrong amount. I saw this while building crypto billing for a US client.</dd></div><div><dt>What I built</dt><dd>A Python service that checks the signature, matches the payment to the order and records each step in a history that shows if anyone edits it.</dd></div><div><dt>Where it is now</dt><dd>An early version for Stripe and NOWPayments. Its tests include 24 payments hitting one order at once. It has not handled real money yet.</dd></div></dl>
+<p class="foot"><a href="kudiguard/">See the full payment history</a><a href="https://github.com/olohuobam/kudiguard" target="_blank" rel="noopener">Read the code</a></p></section>
+<section id="melody-medicine" class="case"><a class="shot" href="https://melodymedicine.com" target="_blank" rel="noopener"><img src="shots/melody-medicine.jpg" width="900" height="506" alt="Melody Medicine website"></a><div><h2><a href="https://melodymedicine.com" target="_blank" rel="noopener">Melody Medicine</a></h2><p class="sum">Music for people living with dementia, and for the people who care for them. I built the whole app as developer and technical lead.</p></div>
+<dl class="tale"><div><dt>The problem</dt><dd>Caregivers need songs that mean something to one person. The app turns that person’s past into Spotify playlists.</dd></div><div><dt>What broke</dt><dd>Playlists stopped being created and no error appeared. I traced it to the main Spotify account, which had never been added to the app’s list of allowed users.</dd></div><div><dt>Where it is now</dt><dd>Live, and a running business.</dd></div></dl>
+<p class="foot">Built with Supabase, the Spotify Web API and OAuth</p></section>
+<section id="numoree" class="case flip"><a class="shot" href="https://numoree.com" target="_blank" rel="noopener"><img src="shots/numoree.jpg" width="900" height="506" alt="NUMOREÉ website" loading="lazy"></a><div><h2><a href="https://numoree.com" target="_blank" rel="noopener">NUMOREÉ</a></h2><p class="sum">A US marketplace for phone numbers people remember. I built the app.</p></div>
+<dl class="tale"><div><dt>The problem</dt><dd>Buyers want one memorable number out of thousands, in the right area code, and they want to know it is really for sale.</dd></div><div><dt>What I built</dt><dd>Live stock through the RingBoost Partner API, search by state, digits and pattern, and a Stripe checkout.</dd></div><div><dt>Where it is now</dt><dd>Live and selling numbers across the US.</dd></div></dl>
+<p class="foot">Built with Next.js, Prisma, PostgreSQL, Supabase and Stripe</p></section>
 <section id="alo" class="app"><div><h2>ALO keeps African stories alive on your phone</h2><p>ALO (<span lang="yo">Àlọ́</span>) is my own app for iPhone and Android, still in development. People read, share and discover folktales, legends, myths, proverbs and history from across the continent.</p><p>They can post their own stories, proverbs and blog posts, and earn badges and points. Every read counts towards pay, though payouts are not switched on yet. A person reviews each upload before it goes live.</p><p>Built with Expo, React Native, TypeScript and Supabase.</p></div>
 <div class="phones"><img src="shots/alo-home.jpg" width="585" height="1266" loading="lazy" alt="ALO home screen with a proverb of the day and story categories"><img src="shots/alo-story.jpg" width="585" height="1266" loading="lazy" alt="ALO story screen showing How Tortoise Got His Cracked Shell"><img src="shots/alo-proverbs.jpg" width="585" height="1266" loading="lazy" alt="ALO proverbs screen with meanings"></div></section>
-<section id="story" class="roots"><h2>I learned to code before AI could do it for me</h2><p>From 2021 to 2023 I trained at <a href="https://www.alxafrica.com">ALX Africa</a>, without AI. I wrote C by hand, worked in Linux and built my own Unix shell. I use AI today, and I can read, test and fix what it writes.</p><p>I learn fast and I don’t have a favourite language. I care about getting the problem solved.</p></section>
-<section class="fixes"><h2>Problems I’ve solved</h2><dl>
+<section class="fixes"><h2>More problems I’ve solved</h2><dl>
 <div><dt>Anyone could fake a “paid” message to a subscription platform.</dt><dd>I built a webhook that checks the HMAC-SHA512 signature on every payment, rejects forged calls, and only then activates the plan on the server.</dd></div>
 <div><dt>Customers reached checkout before their AI-written product was saved.</dt><dd>I added a step that holds the redirect until the content is safely stored.</dd></div>
-<div><dt>Playlists failed and no error appeared.</dt><dd>I traced it to the central Spotify account missing from the app’s user allowlist.</dd></div>
 <div><dt>Paid videos had to stay private, even if someone shared the link.</dt><dd>I built signed playback tokens that expire after two hours and are issued only after the server checks the subscription.</dd></div>
 <div><dt>A shop needed more sales from search.</dt><dd>I rebranded DeevBody Nigeria’s store and did its SEO. Organic sales doubled.</dd></div>
 </dl></section>
-<section id="work"><h2>Live products and the companies behind them</h2><div class="jobs">
-<article id="melody-medicine" class="job lead"><a class="shot" href="https://melodymedicine.com" target="_blank" rel="noopener"><img src="shots/melody-medicine.jpg" width="900" height="506" alt="Melody Medicine website"></a><div><h3><a href="https://melodymedicine.com" target="_blank" rel="noopener">Melody Medicine</a></h3><p class="role">Full-stack developer and technical lead</p><p>A music app for people living with dementia and their caregivers. It turns a person’s past into Spotify playlists. I built the whole app, and it is now a running business.</p><p class="with">Built with Supabase, Spotify Web API, OAuth</p></div></article>
-<article id="approvedin" class="job lead"><a class="shot" href="https://approvedin.com" target="_blank" rel="noopener"><img src="shots/approvedin.jpg" width="900" height="506" alt="ApprovedIn website"></a><div><h3><a href="https://approvedin.com" target="_blank" rel="noopener">ApprovedIn</a></h3><p class="role">Developer</p><p>A compliance platform for community associations in Florida. It has dashboards for managers, vendors and residents, role-based access, document tracking, AI reading of insurance certificates, and paid subscriptions.</p><p class="with">Built with Base44, Stripe, Twilio, Resend</p></div></article>
-<article id="numoree" class="job lead"><a class="shot" href="https://numoree.com" target="_blank" rel="noopener"><img src="shots/numoree.jpg" width="900" height="506" alt="NUMOREÉ website" loading="lazy"></a><div><h3><a href="https://numoree.com" target="_blank" rel="noopener">NUMOREÉ</a></h3><p class="role">Full-stack developer</p><p>A US marketplace for memorable local and toll-free phone numbers. I connected live inventory through the RingBoost Partner API and built the checkout.</p><p class="with">Built with Next.js, Prisma, PostgreSQL, Supabase, Stripe</p></div></article>
-<article id="butterfly-szn" class="job lead"><a class="shot" href="https://butterflyszn.com" target="_blank" rel="noopener"><img src="shots/butterfly-szn.jpg" width="900" height="506" alt="Butterfly SZN website" loading="lazy"></a><div><h3><a href="https://butterflyszn.com" target="_blank" rel="noopener">Butterfly SZN</a></h3><p class="role">Full-stack developer</p><p>A personalised self-work map for a client in Dubai. The customer takes a quiz and pays, AI writes their map, and a branded PDF arrives by email.</p><p class="with">Built with Shopify, Claude API, Supabase, Klaviyo</p></div></article>
+<section id="work"><h2>More live products</h2><div class="jobs">
+<article id="approvedin" class="job"><a class="shot" href="https://approvedin.com" target="_blank" rel="noopener"><img src="shots/approvedin.jpg" width="900" height="506" alt="ApprovedIn website"></a><div><h3><a href="https://approvedin.com" target="_blank" rel="noopener">ApprovedIn</a></h3><p class="role">Developer</p><p>A compliance platform for community associations in Florida. It has dashboards for managers, vendors and residents, role-based access, document tracking, AI reading of insurance certificates, and paid subscriptions.</p><p class="with">Built with Base44, Stripe, Twilio, Resend</p></div></article>
+<article id="butterfly-szn" class="job"><a class="shot" href="https://butterflyszn.com" target="_blank" rel="noopener"><img src="shots/butterfly-szn.jpg" width="900" height="506" alt="Butterfly SZN website" loading="lazy"></a><div><h3><a href="https://butterflyszn.com" target="_blank" rel="noopener">Butterfly SZN</a></h3><p class="role">Full-stack developer</p><p>A personalised self-work map for a client in Dubai. The customer takes a quiz and pays, AI writes their map, and a branded PDF arrives by email.</p><p class="with">Built with Shopify, Claude API, Supabase, Klaviyo</p></div></article>
 <article id="maharat" class="job"><a class="shot" href="https://www.maharat.com/ar/" target="_blank" rel="noopener"><img src="shots/maharat.jpg" width="900" height="506" alt="Maharat website" loading="lazy"></a><div><h3><a href="https://www.maharat.com/ar/" target="_blank" rel="noopener">Maharat</a></h3><p class="role">Payment integration</p><p>An Arabic online learning platform that sells courses and subscriptions. I worked on the Stripe payment integration.</p><p class="with">Built with Stripe</p></div></article>
 <article id="maharat-mechanical" class="job"><a class="shot" href="https://maharatmechanicalworks.com" target="_blank" rel="noopener"><img src="shots/maharat-mechanical.jpg" width="900" height="506" alt="Maharat Mechanical Works website" loading="lazy"></a><div><h3><a href="https://maharatmechanicalworks.com" target="_blank" rel="noopener">Maharat Mechanical Works</a></h3><p class="role">Web developer</p><p>The website for a car repair garage in Ras Al Khor, Dubai.</p><p class="with">Built with WordPress, Elementor</p></div></article>
 <article id="marvy" class="job"><a class="shot" href="https://marvyglobaldigitalhub.com" target="_blank" rel="noopener"><img src="shots/marvy.jpg" width="900" height="506" alt="Marvy Global Digital Hub website" loading="lazy"></a><div><h3><a href="https://marvyglobaldigitalhub.com" target="_blank" rel="noopener">Marvy Global Digital Hub</a></h3><p class="role">Full-stack developer</p><p>The website for an online tutoring business, built and launched on its own domain.</p><p class="with">Built with Next.js, Vercel</p></div></article>
@@ -161,6 +176,12 @@ h1{font-size:clamp(2.9rem,14vw,6rem)}
 <article><a href="https://3d-brabus-explore.vercel.app" target="_blank" rel="noopener"><img src="shots/g63-explorer.jpg" width="1000" height="562" loading="lazy" alt="3D model of a G63 with labelled parts"></a><h3><a href="https://3d-brabus-explore.vercel.app" target="_blank" rel="noopener">G63 parts explorer</a></h3><p>Turn the car and pick a point to learn about its exterior, interior and mechanical parts. A personal project, not affiliated with Brabus. Built with Three.js.</p></article>
 <article><a href="https://headphone-configurator-steel.vercel.app" target="_blank" rel="noopener"><img src="shots/headphone-configurator.jpg" width="1000" height="562" loading="lazy" alt="3D headphones with a red headband and white earcups"></a><h3><a href="https://headphone-configurator-steel.vercel.app" target="_blank" rel="noopener">Headphone configurator</a></h3><p>Shoppers change colours and materials and see the product update live. Built with Next.js, Three.js, React Three Fiber and GSAP.</p></article>
 </div></section>
+<section class="how"><h2>From idea to paying customers</h2><dl>
+<div><dt>I build it</dt><dd>Database, backend, frontend and payments. Ten client products are live on this page.</dd></div>
+<div><dt>I bring it to market</dt><dd>Its own domain, a clear page, and keyword research so the right buyers find it. I have done SEO since 2019.</dd></div>
+<div><dt>I help it sell</dt><dd>SEO that doubled organic sales for DeevBody Nigeria, and storefronts that raised conversion by 50% at ChainForge Labs.</dd></div>
+<div><dt>I secure it</dt><dd>Signed payment messages, expiring video links and server-side checks. I also built a product just for this.</dd></div></dl></section>
+<section id="story" class="roots"><h2>I learned to code before AI could do it for me</h2><p>From 2021 to 2023 I trained at <a href="https://www.alxafrica.com">ALX Africa</a>, without AI. I wrote C by hand, worked in Linux and built my own Unix shell. I use AI today, and I can read, test and fix what it writes.</p><p>I learn fast and I don’t have a favourite language. I care about getting the problem solved.</p></section>
 <section id="experience" class="past"><h2>Experience</h2><ol>
 <li><span class="when">2026 to now</span><div><h3>Lead full-stack developer</h3><p class="role">Excellence Estate LLC, US client</p><p>Sole developer of a creator subscription platform.</p></div></li>
 <li><span class="when">2026</span><div><h3>Reviewer</h3><p class="role">Mercor</p><p>AI training projects. Moved up to reviewer.</p></div></li>
@@ -184,6 +205,16 @@ h1{font-size:clamp(2.9rem,14vw,6rem)}
 <footer id="contact"><h2>Have something that needs building?</h2><p>I’m open to backend and AI work, and to a six-month industrial training placement in 2027.</p>
 <a class="go" href="mailto:olohuobam@gmail.com">Email olohuobam@gmail.com</a>
 <ul><li><a href="Obam-Olohu-Resume.pdf">Download resume (PDF)</a></li><li><a href="tel:+2348067151976">+234 806 715 1976</a></li><li><a href="https://www.linkedin.com/in/obamolohu/">LinkedIn</a></li><li><a href="https://github.com/olohuobam">GitHub</a></li><li><a href="https://twitter.com/DgreatBam">X</a></li></ul></footer>
+<script>
+const el=(t,x,c)=>{const e=document.createElement(t);e.textContent=x;if(c)e.className=c;return e},box=document.getElementById('answer'),picks=document.getElementById('picks');
+const say={paid:'Deliver',rejected:'Rejected',underpaid:'Hold the order',already_seen:'Counted once',paid_twice:'Refund one'},why={bad_signature:'The signature does not match the secret key, so the message is not from Stripe.',too_old:'The message is more than five minutes old, so it is refused.'};
+fetch('kudiguard/demo.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(list=>{
+ const show=(i,user)=>{const c=list[i],broken=c.check&&!c.check.intact;[...picks.querySelectorAll('button')].forEach((b,n)=>b.setAttribute('aria-pressed',n===i));
+  box.replaceChildren(el('p',c.story),el('p',broken?'Tampering found':say[c.verdict],'big'+(c.verdict==='paid'?' yes':'')),el('p',broken?'Record '+c.check.broken_at+' no longer matches the history. The order stays on hold.':why[c.reason]||c.reason));
+  if(user&&matchMedia('(max-width:900px)').matches)box.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});};
+ list.forEach((c,i)=>{const li=el('li',''),b=el('button',c.title);b.type='button';b.onclick=()=>show(i,true);li.append(b);picks.append(li)});show(1);
+}).catch(()=>{document.querySelector('.desk').style.gridTemplateColumns='1fr';});
+</script>
 <script src="scene.js" defer></script>
 </body>
 </html>
