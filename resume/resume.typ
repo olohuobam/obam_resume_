@@ -81,5 +81,5 @@ International developer in Nigeria. I build products, bring them to market, help
 #skill[SEO][Keyword research, competitor analysis, technical and on-page SEO]
 
 == Education
-#row[Expected 2027][*B.Tech. Computer Science* \ Federal University of Technology Akure (FUTA), 400 Level of 5]
+#row[Expected 2028][*B.Tech. Computer Science* \ Federal University of Technology Akure (FUTA), 400 Level of 5]
 #row[2021 to 2023][*Full-Stack Software Engineering Programme* \ #link("https://www.alxafrica.com")[ALX Africa]. C, Linux and Bash, learned without AI. Built my own Unix shell.]
