@@ -3,10 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Obam Olohu, full-stack developer: Python, cloud and AI backends</title>
-<meta name="description" content="Obam Olohu builds products from Akure, Nigeria for companies in the US and Dubai. Python, cloud, AI, payments and SEO.">
-<meta property="og:title" content="Obam Olohu, full-stack developer">
-<meta property="og:description" content="Built in Akure. Running in Florida, Dubai and beyond.">
+<title>Obam Olohu | International developer in Nigeria</title>
+<meta name="description" content="Obam Olohu is a full-stack developer in Nigeria. He builds products, brings them to market, helps them sell and secures their payments, for clients in the US and Dubai.">
+<link rel="canonical" href="https://olohuobam.github.io/obam_resume_/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Obam Olohu">
+<meta property="og:title" content="Obam Olohu | International developer in Nigeria">
+<meta property="og:description" content="Builds products, brings them to market, helps them sell and secures their payments.">
+<meta property="og:url" content="https://olohuobam.github.io/obam_resume_/">
+<meta property="og:image" content="https://olohuobam.github.io/obam_resume_/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://olohuobam.github.io/obam_resume_/#site", "url": "https://olohuobam.github.io/obam_resume_/", "name": "Obam Olohu", "publisher": {"@id": "https://olohuobam.github.io/obam_resume_/#obam"}}, {"@type": "ProfilePage", "@id": "https://olohuobam.github.io/obam_resume_/", "url": "https://olohuobam.github.io/obam_resume_/", "name": "Obam Olohu, international developer in Nigeria", "mainEntity": {"@id": "https://olohuobam.github.io/obam_resume_/#obam"}, "isPartOf": {"@id": "https://olohuobam.github.io/obam_resume_/#site"}}, {"@type": "Person", "@id": "https://olohuobam.github.io/obam_resume_/#obam", "name": "Obam Olohu", "alternateName": ["Olohu Obam", "Obam Isaiah Olohu"], "url": "https://olohuobam.github.io/obam_resume_/", "jobTitle": "Full-stack developer", "description": "International developer in Nigeria who builds products, brings them to market, helps them sell and secures their payments.", "address": {"@type": "PostalAddress", "addressLocality": "Akure", "addressRegion": "Ondo State", "addressCountry": "NG"}, "email": "mailto:olohuobam@gmail.com", "affiliation": {"@type": "CollegeOrUniversity", "name": "Federal University of Technology Akure"}, "knowsAbout": ["Python", "FastAPI", "Backend development", "Payment security", "Cloud", "AI integrations", "Search engine optimization", "Three.js"], "sameAs": ["https://www.linkedin.com/in/obamolohu/", "https://github.com/olohuobam", "https://twitter.com/DgreatBam"]}]}</script>
 <meta name="theme-color" content="#00643c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffc61a'/%3E%3Cpath d='M0 13h32v5H0z' fill='%2300643c'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
@@ -40,6 +49,14 @@ h1{font-size:clamp(3rem,6.6vw,7rem)}
 .hint{padding:0 var(--pad) 1.75rem;text-align:right;max-width:none;font-size:.9375rem;color:#d3e8dc}
 #crates:not(.ready)+.hint{visibility:hidden}
 section{padding:clamp(4rem,9vw,8rem) var(--pad)}
+.how dl{display:grid;grid-template-columns:1fr 1fr;gap:3rem 4rem;margin-top:3rem}
+.how dt{font-size:clamp(1.75rem,3vw,2.5rem);font-weight:800;font-stretch:75%;line-height:1.05;margin-bottom:.6rem}
+.how dd{max-width:46ch;font-size:1.125rem}
+.own{background:var(--deep);color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:3rem 5rem;align-items:center}
+.own p{margin-top:1.25rem;font-size:1.125rem;color:#dcebe2}.own .go{margin-top:2rem}
+.own table{width:100%;border-collapse:collapse;font-size:1.125rem}.own caption{text-align:left;padding-bottom:.75rem;color:#dcebe2}
+.own td,.own th{padding:.85rem 1rem .85rem 0;border-top:1px solid #2c5a44;text-align:left;font-weight:400}
+.own td{font-weight:700;white-space:nowrap;padding-right:0}.own .ok{color:var(--yellow)}
 .fixes{background:var(--yellow)}
 .fixes dl{margin-top:3rem;border-top:3px solid var(--deep)}
 .fixes dl div{display:grid;grid-template-columns:1fr 1fr;gap:.75rem 4rem;padding:1.6rem 0;border-bottom:1px solid var(--deep)}
@@ -85,24 +102,31 @@ footer li a{display:inline-block;padding:.35rem 0}
 h1{font-size:clamp(2.9rem,14vw,6rem)}
 .yard{min-height:22rem}
 .hint{text-align:left}
-.fixes dl div,.three .pair{grid-template-columns:1fr}
+.fixes dl div,.three .pair,.how dl,.own{grid-template-columns:1fr}
 .job,.job.lead,.job.lead:nth-child(even){grid-column:1/-1;grid-template-columns:1fr;gap:1.1rem}
 .job.lead:nth-child(even) .shot{order:0}
 .jobs{gap:3.25rem}
 }
 @media(min-width:601px) and (max-width:900px){.job:not(.lead){grid-column:span 3}}
-@media(max-width:600px){.past ol>li{grid-template-columns:1fr}.clients{columns:1}.mail{margin-left:1.1rem}}
+@media(max-width:600px){.bar nav{gap:.25rem .95rem;font-size:.9375rem}.past ol>li{grid-template-columns:1fr}.clients{columns:1}.mail{margin-left:1.1rem}}
 </style>
 </head>
 <body>
 <header class="hero">
-<div class="bar"><strong>Obam Olohu</strong><nav aria-label="Main"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#tools">Tools</a><a href="#contact">Contact</a></nav></div>
-<div class="pitch"><h1>Built in Akure. Running in Florida, Dubai and beyond.</h1>
-<p>I’m a full-stack developer focused on Python, cloud and AI backends. Companies run on what I build: payments, APIs, databases and the product around them.</p>
+<div class="bar"><strong>Obam Olohu</strong><nav aria-label="Main"><a href="#kudiguard">Kudiguard</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#tools">Tools</a><a href="#contact">Contact</a></nav></div>
+<div class="pitch"><h1>Obam Olohu builds products in Nigeria for the world.</h1>
+<p>I’m an international developer based in Akure. I build products, bring them to market, help them sell and keep their payments secure, for clients in the US, Dubai and Nigeria.</p>
 <a class="go" href="#work">See the work</a><a class="mail" href="Obam-Olohu-Resume.pdf">Download resume</a></div>
 <div class="yard"><div id="crates" role="img" aria-label="A 3D stack of shipping crates, each showing a website Obam worked on"></div><p class="hint">Drag to turn the stack. Pick a crate to open its project.</p></div>
 </header>
 <main>
+<section class="how"><h2>From idea to paying customers</h2><dl>
+<div><dt>I build it</dt><dd>Database, backend, frontend and payments. Ten client products are live below.</dd></div>
+<div><dt>I bring it to market</dt><dd>Its own domain, a clear page, and keyword research so the right buyers find it. I have done SEO since 2019.</dd></div>
+<div><dt>I help it sell</dt><dd>SEO that doubled organic sales for DeevBody Nigeria, and storefronts that raised conversion by 50% at ChainForge Labs.</dd></div>
+<div><dt>I secure it</dt><dd>Signed payment messages, expiring video links and server-side checks. I also built a product just for this.</dd></div></dl></section>
+<section id="kudiguard" class="own"><div><h2>Kudiguard checks every payment before you deliver</h2><p>My own product. Shops that take cards and crypto trust a message that says “paid”. That message can be fake, repeated or for the wrong amount. Kudiguard checks it, matches it to the order, and answers one question: is it safe to deliver?</p><p>Built with Python and FastAPI. Works with Stripe and NOWPayments. Early version, not used with real money yet.</p><a class="go" href="kudiguard/">Try to cheat it</a></div>
+<table><caption>What it does with each payment</caption><tbody><tr><th scope="row">Full payment</th><td class="ok">Deliver</td></tr><tr><th scope="row">Forged message</th><td>Reject</td></tr><tr><th scope="row">Too little Bitcoin</th><td>Hold</td></tr><tr><th scope="row">Paid twice</th><td>Refund one</td></tr><tr><th scope="row">Edited records</th><td>Show where</td></tr></tbody></table></section>
 <section class="fixes"><h2>Problems I’ve solved</h2><dl>
 <div><dt>Anyone could fake a “paid” message to a subscription platform.</dt><dd>I built a webhook that checks the HMAC-SHA512 signature on every payment, rejects forged calls, and only then activates the plan on the server.</dd></div>
 <div><dt>Customers reached checkout before their AI-written product was saved.</dt><dd>I added a step that holds the redirect until the content is safely stored.</dd></div>

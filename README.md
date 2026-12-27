@@ -7,6 +7,8 @@ Plain HTML and CSS in `index.html`, with a Three.js scene of shipping crates in 
 - `index.html`: content and styles
 - `src/scene.js`: 3D scene source
 - `scene.js`: built scene, the file the page loads
+- `kudiguard/`: public demo of Kudiguard. `demo.json` is made by `scripts/demo.py` in that project
+- `resume/`: resume source for Typst. Build it into `Obam-Olohu-Resume.pdf`
 - `shots/`: project screenshots, 900 x 506
 - `fonts/`: Archivo (SIL Open Font License)
 

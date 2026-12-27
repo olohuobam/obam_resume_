@@ -30,7 +30,7 @@
 })
 #v(15mm)
 
-Products I built from scratch for clients in the US, Dubai and Nigeria are now live, earning businesses. I am strongest on payments, APIs, databases and AI integrations, and I have done SEO since 2019 so what I build gets found. I use AI tools to speed up my work. *Available for six-month industrial training (SIWES) in 2027.*
+International developer in Nigeria. I build products, bring them to market, help them sell and secure their payments. Products I built for clients in the US, Dubai and Nigeria are now live, earning businesses. SEO since 2019. I use AI tools to speed up my work. *Available for six-month industrial training (SIWES) in 2027.*
 
 == Problems I’ve solved
 #grid(columns: (1fr, 1fr), column-gutter: 8mm, row-gutter: 13pt,
@@ -62,6 +62,7 @@ Products I built from scratch for clients in the US, Dubai and Nigeria are now l
 
 == Selected projects
 #grid(columns: (1fr, 1fr), column-gutter: 8mm, row-gutter: 15pt,
+  project("Kudiguard", "https://olohuobam.github.io/obam_resume_/kudiguard/", "Python, FastAPI, SQLAlchemy")[My own product. Checks card and crypto payments for forgery, replays and wrong amounts before a shop delivers.],
   project("Melody Medicine", "https://melodymedicine.com", "Supabase, Spotify Web API, OAuth")[Built the whole app. It turns a person’s past into playlists for people living with dementia.],
   project("NUMOREÉ", "https://numoree.com", "Next.js, Prisma, PostgreSQL, Stripe")[Built a US marketplace for premium phone numbers on the RingBoost Partner API.],
   project("Butterfly SZN", "https://butterflyszn.com", "Shopify, Claude API, Supabase, Klaviyo")[Built an AI-personalized self-work map: quiz, payment, branded PDF and email delivery.],
@@ -69,7 +70,7 @@ Products I built from scratch for clients in the US, Dubai and Nigeria are now l
   project("Maharat", "https://www.maharat.com/ar/", "Stripe")[Worked on payment integration for an Arabic online learning platform.],
   project("3D headphone configurator", none, "Next.js, Three.js, React Three Fiber, GSAP")[Live colour and material changes on a 3D product. Also built a 3D car parts explorer.],
   project("ALO", none, "Expo, Supabase")[My own app for African folktales, proverbs and history. In development.],
-  project("Alesh Terminal", none, "C, Linux")[A Unix shell with command parsing, PATH lookup, fork/execve and built-ins.])
+  grid.cell(colspan: 2, project("Alesh Terminal", none, "C, Linux")[A Unix shell with command parsing, PATH lookup, fork/execve and built-ins.]))
 
 == Skills
 #let skill(a, b) = block(below: 8pt, grid(columns: (31mm, 1fr), column-gutter: 5mm, text(weight: 700, a), b))

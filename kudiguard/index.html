@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kudiguard by Obam Olohu | Payment checks for cards and crypto</title>
+<meta name="description" content="Kudiguard checks every Stripe and crypto payment before a shop delivers. Try eight ways to cheat it. Built by Obam Olohu in Nigeria.">
+<link rel="canonical" href="https://olohuobam.github.io/obam_resume_/kudiguard/"><meta property="og:title" content="Kudiguard: try to cheat it"><meta property="og:description" content="Checks every card and crypto payment before you deliver."><meta property="og:image" content="https://olohuobam.github.io/obam_resume_/share.jpg"><meta name="theme-color" content="#062b1c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffc61a'/%3E%3Cpath d='M0 13h32v5H0z' fill='%2300643c'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Archivo;src:url(../fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--green:#00643c;--deep:#062b1c;--yellow:#ffc61a;--pale:#e2eee7;--soft:#456455;--pad:clamp(1.25rem,5vw,5rem)}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:2rem;-webkit-text-size-adjust:100%}
+body{font:400 1.0625rem/1.55 Archivo,system-ui,sans-serif;color:var(--deep);background:#fff}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:.08em}
+a:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;box-shadow:0 0 0 3px var(--deep)}
+h1,h2{font-stretch:68%;font-weight:800;line-height:.95;letter-spacing:-.012em;text-wrap:balance}
+h2{font-size:clamp(2.5rem,6vw,5rem);max-width:16ch}
+h3{font-size:1.25rem;line-height:1.2;font-weight:700}
+p{max-width:62ch}
+
+body{background:var(--deep);color:#fff}
+header,main,footer{padding:0 var(--pad)}
+header nav{padding:1.5rem 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem 2rem}
+h1{font-size:clamp(2.75rem,7vw,6rem);max-width:14ch;margin-top:clamp(1.5rem,4vw,3.5rem)}
+header p{margin-top:1.5rem;font-size:1.1875rem;color:#dcebe2;max-width:52ch}
+.try{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:2rem 4rem;padding:3.5rem 0 5rem;align-items:start}
+.try h2{font-size:1.375rem;font-stretch:100%;font-weight:700;letter-spacing:0;line-height:1.2;margin-bottom:1rem}
+.picks{list-style:none;padding:0;border-top:1px solid #2c5a44}
+.picks button{font:inherit;font-size:1.1875rem;color:#fff;background:none;border:0;border-bottom:1px solid #2c5a44;width:100%;text-align:left;padding:.85rem 0;cursor:pointer}
+.picks button:hover{text-decoration:underline;text-underline-offset:.2em}
+.picks button[aria-pressed=true]{background:var(--yellow);color:var(--deep);font-weight:700;padding-left:1rem}
+button:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+#answer{background:#fff;color:var(--deep);padding:clamp(1.5rem,3vw,2.5rem);min-height:32rem}
+#answer .big{font-size:clamp(2.25rem,5vw,4rem);font-weight:800;font-stretch:72%;line-height:1;margin:1.25rem 0 .75rem;color:#a62b12}
+#answer .big.yes{color:var(--green)}
+#answer h3{margin:2rem 0 .25rem;font-size:1.0625rem}
+#answer ol{list-style:none;padding:0}#answer li{border-top:1px solid #c3d5ca;padding:.7rem 0}
+#answer small{display:block;color:var(--soft);overflow-wrap:anywhere}
+#answer li.bad{border-left:6px solid #a62b12;padding-left:1rem}
+.note{color:#cfe2d7;padding-bottom:4rem;max-width:70ch}
+@media(max-width:800px){.try{grid-template-columns:1fr}#answer{min-height:0;scroll-margin-top:1rem}}
+</style></head><body>
+<header><nav aria-label="Main"><a href="../">Obam Olohu</a><a href="mailto:olohuobam@gmail.com?subject=Kudiguard">Ask about Kudiguard</a></nav>
+<h1>Kudiguard. Try to cheat it.</h1><p>A shop is waiting for 49.99 USD for order A1001. Pick a way to pay, or a way to steal, and see whether Kudiguard lets the shop deliver.</p></header>
+<main><div class="try"><div><h2>What do you want to try?</h2><ul class="picks" id="picks"></ul></div><div id="answer" aria-live="polite"><p>Loading the results.</p></div></div>
+<p class="note">These answers were recorded by running each case through the real Python engine with test keys. No real money moves. Kudiguard is an early version and has not had an outside security review.</p></main>
+<script>
+const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const say={paid:'Deliver',rejected:'Rejected',underpaid:'Hold the order',already_seen:'Counted once',paid_twice:'Refund one'};
+const why={bad_signature:'The signature does not match the secret key, so the message is not from Stripe.',too_old:'The message is more than five minutes old, so it is refused.'};
+const box=document.getElementById('answer'),picks=document.getElementById('picks');
+fetch('demo.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(list=>{
+ const show=(i,user)=>{const s=list[i];[...picks.querySelectorAll('button')].forEach((b,n)=>b.setAttribute('aria-pressed',n===i));
+  const broken=s.check&&!s.check.intact,ol=el('ol');
+  s.history.forEach((h,n)=>{const li=el('li',null,broken&&n+1===s.check.broken_at?'bad':'');li.append(el('div',h.detail.replace(/^(stripe|nowpayments): /,'')),el('small','Record '+(n+1)+', hash '+h.hash));ol.append(li)});
+  box.replaceChildren(el('p',s.story),el('p',broken?'Tampering found':say[s.verdict],'big'+(s.verdict==='paid'?' yes':'')),el('p',broken?'Record '+s.check.broken_at+' no longer matches its hash. The order stays on hold.':why[s.reason]||s.reason),el('h3','History of order A1001'),ol);
+  if(user&&matchMedia('(max-width:800px)').matches)box.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});};
+ list.forEach((s,i)=>{const li=el('li'),b=el('button',s.title);b.type='button';b.onclick=()=>show(i,true);li.append(b);picks.append(li)});show(1);
+}).catch(()=>box.replaceChildren(el('p','The results did not load. Refresh the page to try again.')));
+</script></body></html>

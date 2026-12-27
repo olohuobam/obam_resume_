@@ -1,0 +1,153 @@
+[
+ {
+  "title": "Pay in full",
+  "story": "A customer pays 49.99 USD by card. Stripe signs the message.",
+  "verdict": "paid",
+  "reason": "The full amount arrived. Safe to deliver.",
+  "deliver": true,
+  "history": [
+   {
+    "kind": "expected",
+    "detail": "Waiting for 49.99 USD.",
+    "hash": "ff71f48b4973"
+   },
+   {
+    "kind": "paid",
+    "detail": "stripe: The full amount arrived. Safe to deliver.",
+    "hash": "c171585e60d0"
+   }
+  ]
+ },
+ {
+  "title": "Fake a payment",
+  "story": "Someone sends “order A1001 is paid” without the secret key.",
+  "verdict": "rejected",
+  "reason": "bad_signature",
+  "deliver": false,
+  "history": [
+   {
+    "kind": "expected",
+    "detail": "Waiting for 49.99 USD.",
+    "hash": "ae948c825890"
+   }
+  ]
+ },
+ {
+  "title": "Change the price",
+  "story": "The message is genuine, but the customer paid 1.00 USD for a 49.99 USD order.",
+  "verdict": "underpaid",
+  "reason": "Expected 49.99 USD, received 1.00.",
+  "deliver": false,
+  "history": [
+   {
+    "kind": "expected",
+    "detail": "Waiting for 49.99 USD.",
+    "hash": "68b033c86355"
+   },
+   {
+    "kind": "underpaid",
+    "detail": "stripe: Expected 49.99 USD, received 1.00.",
+    "hash": "e4a312a514e2"
+   }
+  ]
+ },
+ {
+  "title": "Send too little Bitcoin",
+  "story": "The order needs 0.0005 BTC. Only 0.0003 BTC arrives.",
+  "verdict": "underpaid",
+  "reason": "Asked for 0.0005 BTC, received 0.0003.",
+  "deliver": false,
+  "history": [
+   {
+    "kind": "expected",
+    "detail": "Waiting for 49.99 USD.",
+    "hash": "6721b482249d"
+   },
+   {
+    "kind": "underpaid",
+    "detail": "nowpayments: Asked for 0.0005 BTC, received 0.0003.",
+    "hash": "3efb01abe93f"
+   }
+  ]
+ },
+ {
+  "title": "Send the message twice",
+  "story": "The same Stripe message arrives again.",
+  "verdict": "already_seen",
+  "reason": "This exact message was handled before. Nothing changed.",
+  "deliver": true,
+  "history": [
+   {
+    "kind": "expected",
+    "detail": "Waiting for 49.99 USD.",
+    "hash": "72ebbb4e884e"
+   },
+   {
+    "kind": "paid",
+    "detail": "stripe: The full amount arrived. Safe to deliver.",
+    "hash": "60b1b31a284b"
+   }
+  ]
+ },
+ {
+  "title": "Pay twice",
+  "story": "The customer pays by card, then pays again with Bitcoin.",
+  "verdict": "paid_twice",
+  "reason": "This order was already paid by another payment. Refund one of them.",
+  "deliver": true,
+  "history": [
+   {
+    "kind": "expected",
+    "detail": "Waiting for 49.99 USD.",
+    "hash": "05f81ff55614"
+   },
+   {
+    "kind": "paid",
+    "detail": "stripe: The full amount arrived. Safe to deliver.",
+    "hash": "acae0e483059"
+   },
+   {
+    "kind": "paid_twice",
+    "detail": "nowpayments: This order was already paid by another payment. Refund one of them.",
+    "hash": "e532c375c984"
+   }
+  ]
+ },
+ {
+  "title": "Reuse an old message",
+  "story": "A real message from 15 minutes ago is captured and sent again.",
+  "verdict": "rejected",
+  "reason": "too_old",
+  "deliver": false,
+  "history": [
+   {
+    "kind": "expected",
+    "detail": "Waiting for 49.99 USD.",
+    "hash": "dacc3ed1b94a"
+   }
+  ]
+ },
+ {
+  "title": "Edit the records",
+  "story": "After a 1.00 USD payment, someone with database access rewrites the history to say it was paid in full.",
+  "verdict": "underpaid",
+  "reason": "Expected 49.99 USD, received 1.00.",
+  "deliver": false,
+  "history": [
+   {
+    "kind": "expected",
+    "detail": "Waiting for 49.99 USD.",
+    "hash": "8b45c0315a1b"
+   },
+   {
+    "kind": "paid",
+    "detail": "stripe: The full amount arrived. Safe to deliver.",
+    "hash": "8a4501654ce6"
+   }
+  ],
+  "check": {
+   "intact": false,
+   "broken_at": 2
+  }
+ }
+]
