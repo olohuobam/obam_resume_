@@ -15,7 +15,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://olohuobam.github.io/obam_resume_/#site", "url": "https://olohuobam.github.io/obam_resume_/", "name": "Obam Olohu", "publisher": {"@id": "https://olohuobam.github.io/obam_resume_/#obam"}}, {"@type": "ProfilePage", "@id": "https://olohuobam.github.io/obam_resume_/", "url": "https://olohuobam.github.io/obam_resume_/", "name": "Obam Olohu, international developer in Nigeria", "mainEntity": {"@id": "https://olohuobam.github.io/obam_resume_/#obam"}, "isPartOf": {"@id": "https://olohuobam.github.io/obam_resume_/#site"}}, {"@type": "Person", "@id": "https://olohuobam.github.io/obam_resume_/#obam", "name": "Obam Olohu", "alternateName": ["Olohu Obam", "Obam Isaiah Olohu"], "url": "https://olohuobam.github.io/obam_resume_/", "jobTitle": "Full-stack developer", "description": "International developer in Nigeria who builds products, brings them to market, helps them sell and secures their payments.", "address": {"@type": "PostalAddress", "addressLocality": "Akure", "addressRegion": "Ondo State", "addressCountry": "NG"}, "email": "mailto:olohuobam@gmail.com", "affiliation": {"@type": "CollegeOrUniversity", "name": "Federal University of Technology Akure"}, "knowsAbout": ["Python", "FastAPI", "Backend development", "Payment security", "Cloud", "AI integrations", "Search engine optimization", "Three.js"], "sameAs": ["https://www.linkedin.com/in/obamolohu/", "https://github.com/olohuobam", "https://twitter.com/DgreatBam"]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://olohuobam.github.io/obam_resume_/#site", "url": "https://olohuobam.github.io/obam_resume_/", "name": "Obam Olohu", "publisher": {"@id": "https://olohuobam.github.io/obam_resume_/#obam"}}, {"@type": "ProfilePage", "@id": "https://olohuobam.github.io/obam_resume_/", "url": "https://olohuobam.github.io/obam_resume_/", "name": "Obam Olohu, international developer in Nigeria", "mainEntity": {"@id": "https://olohuobam.github.io/obam_resume_/#obam"}, "isPartOf": {"@id": "https://olohuobam.github.io/obam_resume_/#site"}}, {"@type": "Person", "@id": "https://olohuobam.github.io/obam_resume_/#obam", "name": "Obam Olohu", "alternateName": ["Olohu Obam", "Obam Isaiah Olohu"], "url": "https://olohuobam.github.io/obam_resume_/", "jobTitle": "Full-stack developer", "description": "International developer in Nigeria who builds products, brings them to market, helps them sell and secures their payments.", "address": {"@type": "PostalAddress", "addressLocality": "Akure", "addressRegion": "Ondo State", "addressCountry": "NG"}, "email": "mailto:olohuobam@gmail.com", "affiliation": {"@type": "CollegeOrUniversity", "name": "Federal University of Technology Akure"}, "alumniOf": {"@type": "EducationalOrganization", "name": "ALX Africa", "url": "https://www.alxafrica.com"}, "knowsAbout": ["Python", "FastAPI", "Backend development", "Payment security", "Cloud", "AI integrations", "Search engine optimization", "Three.js"], "sameAs": ["https://www.linkedin.com/in/obamolohu/", "https://github.com/olohuobam", "https://twitter.com/DgreatBam"]}]}</script>
 <meta name="theme-color" content="#00643c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffc61a'/%3E%3Cpath d='M0 13h32v5H0z' fill='%2300643c'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
@@ -57,6 +57,13 @@ section{padding:clamp(4rem,9vw,8rem) var(--pad)}
 .own table{width:100%;border-collapse:collapse;font-size:1.125rem}.own caption{text-align:left;padding-bottom:.75rem;color:#dcebe2}
 .own td,.own th{padding:.85rem 1rem .85rem 0;border-top:1px solid #2c5a44;text-align:left;font-weight:400}
 .own td{font-weight:700;white-space:nowrap;padding-right:0}.own .ok{color:var(--yellow)}
+.app{display:grid;grid-template-columns:2fr 3fr;gap:3rem 5rem;align-items:center}
+.app p{margin-top:1.25rem;font-size:1.125rem}
+.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.6rem,1.6vw,1.5rem);align-items:start}
+.phones img{display:block;width:100%;height:auto;border:clamp(3px,.5vw,7px) solid var(--deep);border-radius:clamp(14px,2vw,30px)}
+.phones img:nth-child(2){margin-top:3rem}
+.roots{background:var(--pale)}.roots h2{max-width:20ch}
+.roots p{font-size:clamp(1.125rem,1.7vw,1.375rem);margin-top:1.5rem;max-width:56ch}
 .fixes{background:var(--yellow)}
 .fixes dl{margin-top:3rem;border-top:3px solid var(--deep)}
 .fixes dl div{display:grid;grid-template-columns:1fr 1fr;gap:.75rem 4rem;padding:1.6rem 0;border-bottom:1px solid var(--deep)}
@@ -102,7 +109,7 @@ footer li a{display:inline-block;padding:.35rem 0}
 h1{font-size:clamp(2.9rem,14vw,6rem)}
 .yard{min-height:22rem}
 .hint{text-align:left}
-.fixes dl div,.three .pair,.how dl,.own{grid-template-columns:1fr}
+.fixes dl div,.three .pair,.how dl,.own,.app{grid-template-columns:1fr}
 .job,.job.lead,.job.lead:nth-child(even){grid-column:1/-1;grid-template-columns:1fr;gap:1.1rem}
 .job.lead:nth-child(even) .shot{order:0}
 .jobs{gap:3.25rem}
@@ -127,6 +134,9 @@ h1{font-size:clamp(2.9rem,14vw,6rem)}
 <div><dt>I secure it</dt><dd>Signed payment messages, expiring video links and server-side checks. I also built a product just for this.</dd></div></dl></section>
 <section id="kudiguard" class="own"><div><h2>Kudiguard checks every payment before you deliver</h2><p>My own product. Shops that take cards and crypto trust a message that says “paid”. That message can be fake, repeated or for the wrong amount. Kudiguard checks it, matches it to the order, and answers one question: is it safe to deliver?</p><p>Built with Python and FastAPI. Works with Stripe and NOWPayments. Early version, not used with real money yet.</p><a class="go" href="kudiguard/">Try to cheat it</a></div>
 <table><caption>What it does with each payment</caption><tbody><tr><th scope="row">Full payment</th><td class="ok">Deliver</td></tr><tr><th scope="row">Forged message</th><td>Reject</td></tr><tr><th scope="row">Too little Bitcoin</th><td>Hold</td></tr><tr><th scope="row">Paid twice</th><td>Refund one</td></tr><tr><th scope="row">Edited records</th><td>Show where</td></tr></tbody></table></section>
+<section id="alo" class="app"><div><h2>ALO keeps African stories alive on your phone</h2><p>My own mobile app, in development for iPhone and Android. People read folktales, legends, history and proverbs from across Africa, and share the ones they grew up with.</p><p>Writers earn points and badges, and every read counts towards pay. Payouts are not switched on yet. Built with React Native, Expo and Supabase.</p></div>
+<div class="phones"><img src="shots/alo-home.jpg" width="585" height="1266" loading="lazy" alt="ALO home screen with a proverb of the day and story categories"><img src="shots/alo-story.jpg" width="585" height="1266" loading="lazy" alt="ALO story screen showing How Tortoise Got His Cracked Shell"><img src="shots/alo-proverbs.jpg" width="585" height="1266" loading="lazy" alt="ALO proverbs screen with meanings"></div></section>
+<section id="story" class="roots"><h2>I learned to code before AI could do it for me</h2><p>From 2021 to 2023 I trained at <a href="https://www.alxafrica.com">ALX Africa</a>, without AI. I wrote C by hand, worked in Linux and built my own Unix shell. I use AI today, and I can read, test and fix what it writes.</p><p>I learn fast and I don’t have a favourite language. I care about getting the problem solved.</p></section>
 <section class="fixes"><h2>Problems I’ve solved</h2><dl>
 <div><dt>Anyone could fake a “paid” message to a subscription platform.</dt><dd>I built a webhook that checks the HMAC-SHA512 signature on every payment, rejects forged calls, and only then activates the plan on the server.</dd></div>
 <div><dt>Customers reached checkout before their AI-written product was saved.</dt><dd>I added a step that holds the redirect until the content is safely stored.</dd></div>
@@ -168,7 +178,7 @@ h1{font-size:clamp(2.9rem,14vw,6rem)}
 <div><dt>Blockchain</dt><dd>Ethereum and Solana nodes, Bitcoin Core, Web3.js, Ethers.js</dd></div>
 <div><dt>SEO, since 2019</dt><dd>Keyword research, competitor analysis, technical and on-page SEO</dd></div>
 </dl>
-<div class="also"><div><h3>My own projects</h3><p>ALO, a mobile app for African folktales, proverbs and history. In development with Expo and Supabase.</p><p>Alesh Terminal, a Unix shell I wrote in C with command parsing, PATH lookup and built-ins.</p></div><div><h3>Education</h3><p>B.Tech. Computer Science, Federal University of Technology Akure. In fourth year, expected 2027.</p><p>Full-stack software engineering programme, ALX Africa, 2021 to 2023.</p></div></div></section>
+<div class="also"><div><h3>Also my own</h3><p>Alesh Terminal, a Unix shell I wrote in C with command parsing, PATH lookup and built-ins.</p></div><div><h3>Education</h3><p>B.Tech. Computer Science, Federal University of Technology Akure. In fourth year, expected 2027.</p><p>Full-stack software engineering programme, ALX Africa, 2021 to 2023. C, Linux, Bash and full-stack web.</p></div></div></section>
 </main>
 <footer id="contact"><h2>Have something that needs building?</h2><p>I’m open to backend and AI work, and to a six-month industrial training placement in 2027.</p>
 <a class="go" href="mailto:olohuobam@gmail.com">Email olohuobam@gmail.com</a>

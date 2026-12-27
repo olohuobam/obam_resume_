@@ -30,7 +30,7 @@
 })
 #v(15mm)
 
-International developer in Nigeria. I build products, bring them to market, help them sell and secure their payments. Products I built for clients in the US, Dubai and Nigeria are now live, earning businesses. SEO since 2019. I use AI tools to speed up my work. *Available for six-month industrial training (SIWES) in 2027.*
+International developer in Nigeria. I build products, bring them to market, help them sell and secure their payments. Products I built for clients in the US, Dubai and Nigeria are now live, earning businesses. SEO since 2019. I learned to code before AI could do it for me, so I can check and fix what it writes. I learn fast, and I pick whichever language solves the problem. *Available for six-month industrial training (SIWES) in 2027.*
 
 == Problems I’ve solved
 #grid(columns: (1fr, 1fr), column-gutter: 8mm, row-gutter: 13pt,
@@ -63,13 +63,13 @@ International developer in Nigeria. I build products, bring them to market, help
 == Selected projects
 #grid(columns: (1fr, 1fr), column-gutter: 8mm, row-gutter: 15pt,
   project("Kudiguard", "https://olohuobam.github.io/obam_resume_/kudiguard/", "Python, FastAPI, SQLAlchemy")[My own product. Checks card and crypto payments for forgery, replays and wrong amounts before a shop delivers.],
+  project("ALO", none, "React Native, Expo, Supabase")[My own mobile app, in development. People read and share African folktales, history and proverbs.],
   project("Melody Medicine", "https://melodymedicine.com", "Supabase, Spotify Web API, OAuth")[Built the whole app. It turns a person’s past into playlists for people living with dementia.],
   project("NUMOREÉ", "https://numoree.com", "Next.js, Prisma, PostgreSQL, Stripe")[Built a US marketplace for premium phone numbers on the RingBoost Partner API.],
   project("Butterfly SZN", "https://butterflyszn.com", "Shopify, Claude API, Supabase, Klaviyo")[Built an AI-personalized self-work map: quiz, payment, branded PDF and email delivery.],
   project("ApprovedIn", "https://approvedin.com", "Base44, Stripe, Twilio, Resend")[Worked on a compliance platform for Florida community associations.],
   project("Maharat", "https://www.maharat.com/ar/", "Stripe")[Worked on payment integration for an Arabic online learning platform.],
   project("3D headphone configurator", none, "Next.js, Three.js, React Three Fiber, GSAP")[Live colour and material changes on a 3D product. Also built a 3D car parts explorer.],
-  project("ALO", none, "Expo, Supabase")[My own app for African folktales, proverbs and history. In development.],
   grid.cell(colspan: 2, project("Alesh Terminal", none, "C, Linux")[A Unix shell with command parsing, PATH lookup, fork/execve and built-ins.]))
 
 == Skills
@@ -82,4 +82,4 @@ International developer in Nigeria. I build products, bring them to market, help
 
 == Education
 #row[Expected 2027][*B.Tech. Computer Science* \ Federal University of Technology Akure (FUTA), 400 Level of 5]
-#row[2021 to 2023][*Full-Stack Software Engineering Programme* \ ALX Africa]
+#row[2021 to 2023][*Full-Stack Software Engineering Programme* \ #link("https://www.alxafrica.com")[ALX Africa]. C, Linux and Bash, learned without AI. Built my own Unix shell.]
