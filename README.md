@@ -1,6 +1,6 @@
-# Obam Olohu — Web3 Full Stack Portfolio
+# Obam Olohu — Portfolio
 
-> Crypto Node Engineer · React Developer · Full Stack Web3 Builder
+> Full Stack Developer · Python, Cloud and AI Backend
 
 Live site: **[olohuobam.github.io/obam_resume_/](https://olohuobam.github.io/obam_resume_/)**
 
@@ -8,7 +8,7 @@ Live site: **[olohuobam.github.io/obam_resume_/](https://olohuobam.github.io/oba
 
 ## About
 
-Personal portfolio and resume website for Obam Olohu — a full stack developer specializing in blockchain infrastructure, crypto node deployment, and React-based Web3 interfaces.
+Personal portfolio and resume website for Obam Olohu — a full stack developer focused on backend engineering: Python, cloud, payments, APIs and AI integrations.
 
 Built with React (no bundler), styled with pure CSS, and deployed on GitHub Pages.
 
