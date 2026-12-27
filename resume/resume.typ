@@ -63,13 +63,13 @@ International developer in Nigeria. I build products, bring them to market, help
 == Selected projects
 #grid(columns: (1fr, 1fr), column-gutter: 8mm, row-gutter: 15pt,
   project("Kudiguard", "https://olohuobam.github.io/obam_resume_/kudiguard/", "Python, FastAPI, SQLAlchemy")[My own product. Checks card and crypto payments for forgery, replays and wrong amounts before a shop delivers.],
-  project("ALO", none, "React Native, Expo, Supabase")[My own mobile app, in development. People read and share African folktales, history and proverbs.],
+  project("ALO", none, "React Native, Expo, Supabase")[My own mobile app, in development. African folktales, proverbs and history, with reviewed uploads and badges.],
   project("Melody Medicine", "https://melodymedicine.com", "Supabase, Spotify Web API, OAuth")[Built the whole app. It turns a person’s past into playlists for people living with dementia.],
   project("NUMOREÉ", "https://numoree.com", "Next.js, Prisma, PostgreSQL, Stripe")[Built a US marketplace for premium phone numbers on the RingBoost Partner API.],
   project("Butterfly SZN", "https://butterflyszn.com", "Shopify, Claude API, Supabase, Klaviyo")[Built an AI-personalized self-work map: quiz, payment, branded PDF and email delivery.],
   project("ApprovedIn", "https://approvedin.com", "Base44, Stripe, Twilio, Resend")[Worked on a compliance platform for Florida community associations.],
   project("Maharat", "https://www.maharat.com/ar/", "Stripe")[Worked on payment integration for an Arabic online learning platform.],
-  project("3D headphone configurator", none, "Next.js, Three.js, React Three Fiber, GSAP")[Live colour and material changes on a 3D product. Also built a 3D car parts explorer.],
+  project("3D headphone configurator", "https://headphone-configurator-steel.vercel.app", "Next.js, Three.js, React Three Fiber, GSAP")[Live colour and material changes on a 3D product. Also built a #link("https://3d-brabus-explore.vercel.app")[3D car parts explorer].],
   grid.cell(colspan: 2, project("Alesh Terminal", none, "C, Linux")[A Unix shell with command parsing, PATH lookup, fork/execve and built-ins.]))
 
 == Skills
