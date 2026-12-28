@@ -30,7 +30,7 @@
 })
 #v(15mm)
 
-International developer in Nigeria. I build products, bring them to market, help them sell and secure their payments. Products I built for clients in the US, Dubai and Nigeria are now live, earning businesses. SEO since 2019. I learned to code before AI could do it for me, so I can check and fix what it writes. I learn fast, and I pick whichever language solves the problem. *Available for six-month industrial training (SIWES) in 2027.*
+International developer in Nigeria. I build products, bring them to market, help them sell and secure their payments. Products I built for clients in the US, Denmark, Dubai and Nigeria are now live, earning businesses. SEO since 2019. I learned to code before AI could do it for me, so I can check and fix what it writes. I learn fast, and I pick whichever language solves the problem. *Available for six-month industrial training (SIWES) in 2027.*
 
 == Problems I’ve solved
 #grid(columns: (1fr, 1fr), column-gutter: 8mm, row-gutter: 13pt,
@@ -48,7 +48,7 @@ International developer in Nigeria. I build products, bring them to market, help
   - Worked on AI training projects and moved up to reviewer.]
 #job[2024 to present][Freelance Full-Stack Developer][Direct clients and agencies][
   - Take products from requirements to launch, database to payments.
-  - Clients: #link("https://melodymedicine.com")[Melody Medicine], #link("https://approvedin.com")[ApprovedIn], #link("https://numoree.com")[NUMOREÉ], #link("https://butterflyszn.com")[Butterfly SZN], #link("https://www.maharat.com/ar/")[Maharat], #link("https://maharatmechanicalworks.com")[Maharat Mechanical Works] in Dubai, #link("https://marvyglobaldigitalhub.com")[Marvy Global Digital Hub], Get It Gone Junk Removal, Umoja Services Inc. and Hotel L’Afrique.]
+  - Clients: #link("https://melodymedicine.com")[Melody Medicine], #link("https://approvedin.com")[ApprovedIn], #link("https://numoree.com")[NUMOREÉ], #link("https://butterflyszn.com")[Butterfly SZN], #link("https://casinoaftaler.dk")[Casinoaftaler.dk] in Denmark (backend engineer, six months), #link("https://www.maharat.com/ar/")[Maharat], #link("https://maharatmechanicalworks.com")[Maharat Mechanical Works] in Dubai, #link("https://marvyglobaldigitalhub.com")[Marvy Global Digital Hub], Get It Gone Junk Removal, Umoja Services Inc. and Hotel L’Afrique.]
 #job[2022 to present][Senior Blockchain and Full-Stack Developer][ChainForge Labs][
   - Lead Ethereum and Solana node setup, syncing, security and monitoring.
   - Built REST and GraphQL APIs over node data, and live React dashboards.
