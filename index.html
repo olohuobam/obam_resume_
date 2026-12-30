@@ -32,21 +32,21 @@ h1,h2{font-stretch:68%;font-weight:800;line-height:.95;letter-spacing:-.012em;te
 h2{font-size:clamp(2.5rem,6vw,5rem);max-width:16ch}
 h3{font-size:1.25rem;line-height:1.2;font-weight:700}
 p{max-width:62ch}
-.hero{position:relative;background:var(--green);color:#fff;min-height:100svh;display:grid;grid-template:auto auto 1fr/minmax(0,5fr) minmax(0,7fr);overflow:hidden}
+.hero{position:relative;background:var(--green);color:#fff;min-height:100svh;display:grid;grid-template:auto 1fr/minmax(0,1fr) minmax(0,1fr);overflow:hidden}
 .bar{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between;padding:1.5rem var(--pad)}
 .bar strong{font-weight:700}
 .bar nav{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem}
 .bar a{padding:.35rem 0}
-h1{grid-column:1/-1;padding:0 calc(var(--pad) - .03em);font-size:21.2vw;line-height:.8;letter-spacing:-.02em;white-space:nowrap;margin-top:.02em}
-.pitch{align-self:end;padding:2.5rem 0 3.5rem var(--pad);position:relative;z-index:1}
-.pitch p{font-size:1.125rem;margin:1.1rem 0 0;max-width:40ch}
-.pitch .line{font-size:clamp(1.75rem,2.9vw,2.75rem);font-weight:750;font-stretch:80%;line-height:1.08;margin:0;max-width:17ch;text-wrap:balance}
+h1{font-size:clamp(4rem,10vw,11rem);line-height:.85;letter-spacing:-.02em;white-space:nowrap;margin-left:-.03em}
+.pitch{align-self:center;padding:1rem 0 5rem var(--pad);position:relative;z-index:1}
+.pitch p{font-size:1.125rem;margin:1.1rem 0 0;max-width:42ch}
+.pitch .line{font-size:clamp(1.625rem,2.8vw,2.75rem);font-weight:700;font-stretch:80%;line-height:1.12;margin:1.75rem 0 0;max-width:24ch;text-wrap:balance}
 .pitch .open{color:var(--yellow);font-weight:700}
-.pitch .go{margin-top:1.75rem}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1.5rem;margin-top:1.75rem}
 .go{display:inline-block;background:var(--yellow);color:var(--deep);font-weight:700;padding:.9rem 1.4rem;text-decoration:none}
 .go:hover{background:#fff}
-.mail{color:inherit;display:inline-block;padding:.9rem 0;margin-left:1.5rem}
-.yard{position:relative;min-height:26rem;margin-top:-7vw;display:flex;flex-direction:column}
+.mail{color:inherit;display:inline-block;padding:.9rem 0}
+.yard{position:relative;min-height:26rem;display:flex;flex-direction:column}
 #crates{flex:1;min-height:0;position:relative;touch-action:pan-y;cursor:grab;user-select:none}
 #crates canvas{position:absolute;inset:0;display:block;-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
 #crates.flat{background:url(shots/approvedin.jpg) center/80% no-repeat;cursor:auto}
@@ -122,25 +122,25 @@ footer p{margin:1.5rem 0 2rem;font-size:1.1875rem}
 footer ul{list-style:none;padding:0;margin-top:3rem;display:flex;flex-wrap:wrap;gap:.5rem 2rem}
 footer li a{display:inline-block;padding:.35rem 0}
 @media(max-width:900px){
-.hero{grid-template:auto auto auto 1fr/1fr}.pitch{padding:1.75rem var(--pad) 1rem}
-.yard{min-height:22rem;margin-top:0}
+.hero{grid-template:auto auto 1fr/minmax(0,1fr)}.pitch{padding:1rem var(--pad)}h1{font-size:min(21.2vw,9.5rem)}
+.yard{min-height:22rem}
 .hint{text-align:left}
 .fixes dl div,.three .pair,.how dl,.app,.desk,.tale,.case,.case.flip{grid-template-columns:1fr}
 .job{grid-column:1/-1}.case.flip .shot{order:0}.tale{gap:1.75rem;margin-top:2.5rem}#answer{min-height:21rem;scroll-margin-top:1rem}
 .jobs{gap:3.25rem}
 }
 @media(min-width:601px) and (max-width:900px){.job{grid-column:span 3}}
-@media(max-width:600px){.bar nav{gap:.25rem .95rem;font-size:.9375rem}.past ol>li{grid-template-columns:1fr}.clients{columns:1}.mail{margin-left:0;display:block;padding-bottom:0}.foot a{display:block;margin:0 0 .6rem}}
+@media(max-width:600px){.bar nav{gap:.25rem .95rem;font-size:.9375rem}.past ol>li{grid-template-columns:1fr}.clients{columns:1}.foot a{display:block;margin:0 0 .6rem}}
 </style>
 </head>
 <body>
 <header class="hero">
-<div class="bar"><strong>Akure, Nigeria</strong><nav aria-label="Main"><a href="#kudiguard">Kudiguard</a><a href="#melody-medicine">Case studies</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#tools">Tools</a><a href="#contact">Contact</a></nav></div>
-<h1>Obam Olohu</h1>
-<div class="pitch"><p class="line">I build products, bring them to market and protect their payments.</p>
-<p>International developer in Nigeria, working with clients in the US, Denmark, Dubai and at home. Mainly backend, with Python, cloud and AI.</p>
+<div class="bar"><strong>Akure, Nigeria</strong><nav aria-label="Main"><a href="#kudiguard">Kudiguard</a><a href="#melody-medicine">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav></div>
+<div class="pitch"><h1>Obam Olohu</h1>
+<p class="line">I build products, help them sell and keep the payments safe.</p>
+<p>Full-stack developer in Nigeria, mainly backend. My clients are in the US, Denmark, Dubai and Nigeria.</p>
 <p class="open">Open to a six-month SIWES placement in 2027</p>
-<a class="go" href="Obam-Olohu-Resume.pdf">Download resume</a><a class="mail" href="#kudiguard">Try to cheat my product</a></div>
+<div class="acts"><a class="go" href="Obam-Olohu-Resume.pdf">Download resume</a><a class="mail" href="#kudiguard">Try to cheat my product</a></div></div>
 <div class="yard"><div id="crates" role="img" aria-label="A 3D stack of shipping crates, each showing a website Obam worked on"></div><p class="hint">Drag to turn the stack. Pick a crate to open its project.</p></div>
 </header>
 <main>

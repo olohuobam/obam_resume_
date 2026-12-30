@@ -36,7 +36,7 @@ async function start(){
     m.position.set(col*(W+.1)+dx,row*(H+.004)+H/2,dz);m.rotation.y=ry;m.castShadow=m.receiveShadow=true;
     m.userData={id,y:m.position.y,row,col};stack.add(m);return m;}));
   host.append(r.domElement);host.classList.add('ready');
-  let yaw=-.78,pitch=.2,queued=false;
+  let yaw=-.5,pitch=.2,queued=false;
   const draw=()=>{queued=false;const a=host.clientWidth/host.clientHeight,d=Math.max(11,13.4/a);
     cam.position.set(Math.sin(yaw)*-d*Math.cos(pitch),1.45+Math.sin(pitch)*d,Math.cos(yaw)*d*Math.cos(pitch));cam.lookAt(0,1.25,0);r.render(scene,cam);};
   const ask=()=>{if(!queued){queued=true;requestAnimationFrame(draw);}};
